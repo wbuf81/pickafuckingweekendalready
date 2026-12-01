@@ -155,6 +155,7 @@ footer { margin-top: 30px; text-align: center; font-size: 13px; letter-spacing: 
   .hero .lock { grid-column: 1 / -1; }
   .roster { gap: 4px; padding: 8px; }
   .best { grid-template-columns: 1fr; }
+  table.sc { min-width: 0; table-layout: fixed; font-size: 12px; } .sc th, .sc td { padding: 4px 1px; } .sc th { font-size: 0; } .sc th.wkn, .sc th:last-child { font-size: 10px; } .sc th.wkn, .sc td.wkn { width: 74px; white-space: normal; line-height: 1.05; } .sc th img { width: 100%; max-width: 26px; height: auto; aspect-ratio: 1; margin: 0 auto; } .sc td .p { gap: 1px; } .sc td .p i { width: 4px; height: 12px; } .sc td.tot { font-size: 15px; }
   .top { gap: 6px; } .top img.logo { width: min(60vw, 230px); }
   .me { flex-wrap: wrap; gap: 8px 10px; padding: 10px; } .me img { width: 50px; height: 50px; }
   .me .who { flex: 1 1 55%; } .me .who b { font-size: 24px; }
@@ -190,7 +191,6 @@ footer { margin-top: 30px; text-align: center; font-size: 13px; letter-spacing: 
         <button class="lock" id="lockBtn" disabled><span>Lock in ▶</span></button>
       </div>
     </div>
-    <img class="ensemble" src="img/characters.webp" alt="">
   </section>
 
   <!-- trip board -->
@@ -210,6 +210,10 @@ footer { margin-top: 30px; text-align: center; font-size: 13px; letter-spacing: 
     <div id="weeks"></div>
     <input class="note" id="note" maxlength="140" placeholder="Excuses, conditions, kid's recital… (optional, everyone sees it)">
 
+  </section>
+
+  <section id="shared">
+    <div id="homeBest" class="hide"><h3 class="sec">Leaderboard</h3><div id="best2"></div></div>
     <h3 class="sec">Clubhouse scorecard</h3>
     <div class="frame" style="padding:10px">
       <div class="cardwrap"><table class="sc" id="sc"></table></div>
@@ -223,6 +227,7 @@ footer { margin-top: 30px; text-align: center; font-size: 13px; letter-spacing: 
     <div id="notes"></div>
   </section>
 
+  <img class="ensemble" id="ensemble" src="img/characters.webp" alt="">
   <footer>Fore!nite · Bed Bug Edition · No mulligans on scheduling</footer>
 </div>
 
@@ -328,20 +333,22 @@ function tally(key) {
   return { full, part, out, none: GOLFERS.length - full - part - out, dayCount, score: dayCount.reduce((a, b) => a + b, 0) };
 }
 
+function renderBest(best) {
+  const ranked = WEEKS.map(w => ({ w, t: tally(w.key) })).filter(x => x.t.score > 0).sort((a, b) => b.t.full - a.t.full || b.t.score - a.t.score || a.t.out - b.t.out).slice(0, 3);
+  best.innerHTML = ''; best.className = ranked.length ? 'best' : '';
+  if (!ranked.length) best.appendChild(el('div', 'frame empty', 'Nobody has teed off yet. Be the first.'));
+  ranked.forEach((x, i) => {
+    const c = el('div', 'frame bcard' + (i === 0 ? ' first' : ''), `<div class="rk">${['★ Clubhouse leader', '2nd', '3rd'][i]}</div><div class="dt">${x.w.label}</div><div class="ct"><b style="color:var(--in)">${x.t.full}</b> of ${GOLFERS.length} all in${x.t.part ? ` · ${x.t.part} some days` : ''}${x.t.out ? ` · <span style="color:var(--out)">${x.t.out} out</span>` : ''}</div>`);
+    best.appendChild(c);
+  });
+}
 function renderBoard() {
   const g = GOLFERS.find(x => x[0] === me), mine = rec(me);
   $('meImg').src = `img/face_${me}.webp`; $('meName').textContent = g[1];
   const done = WEEKS.filter(w => mine.days[w.key]).length;
   $('meLine').textContent = done === WEEKS.length ? 'Card signed. All 13 answered.' : `${done} of ${WEEKS.length} weekends answered`;
 
-  // leaderboard
-  const ranked = WEEKS.map(w => ({ w, t: tally(w.key) })).filter(x => x.t.score > 0).sort((a, b) => b.t.full - a.t.full || b.t.score - a.t.score || a.t.out - b.t.out).slice(0, 3);
-  const best = $('best'); best.innerHTML = ''; best.className = ranked.length ? 'best' : '';
-  if (!ranked.length) best.appendChild(el('div', 'frame empty', 'Nobody has teed off yet. Be the first.'));
-  ranked.forEach((x, i) => {
-    const c = el('div', 'frame bcard' + (i === 0 ? ' first' : ''), `<div class="rk">${['★ Clubhouse leader', '2nd', '3rd'][i]}</div><div class="dt">${x.w.label}</div><div class="ct"><b style="color:var(--in)">${x.t.full}</b> of ${GOLFERS.length} all in${x.t.part ? ` · ${x.t.part} some days` : ''}${x.t.out ? ` · <span style="color:var(--out)">${x.t.out} out</span>` : ''}</div>`);
-    best.appendChild(c);
-  });
+  renderBest($('best'));
 
   // weekends
   const wk = $('weeks'); wk.innerHTML = '';
@@ -367,6 +374,12 @@ function renderBoard() {
     wk.appendChild(box);
   });
 
+  if (document.activeElement !== $('note')) $('note').value = mine.note || '';
+}
+$('note').oninput = e => { rec(me).note = e.target.value.slice(0, 140); queueSave(); };
+
+function renderShared() {
+  renderBest($('best2'));
   // scorecard
   let h = '<tr><th class="wkn">Weekend</th>' + GOLFERS.map(([id, name]) => `<th><img src="img/face_${id}.webp" alt="" loading="lazy">${name.split(' ')[0] === 'Oil' ? 'Olay' : name}</th>`).join('') + '<th>All in</th></tr>';
   WEEKS.forEach(w => {
@@ -381,12 +394,9 @@ function renderBoard() {
   $('shame').innerHTML = slack.length ? `Still hasn't answered: <b>${slack.join(', ')}</b>. Somebody text them.` : 'Everyone has answered. Miracles happen. Now book it.';
   const notes = $('notes'); notes.innerHTML = '';
   GOLFERS.forEach(([id, name]) => { const n = state[id] && state[id].note; if (n) { const d = el('div', 'frame shame'); d.style.marginTop = '10px'; d.append(el('b', '', name + ': ')); d.querySelector('b').style.color = 'var(--gold)'; d.append(document.createTextNode(n)); notes.appendChild(d); } });
-  if (document.activeElement !== $('note')) $('note').value = mine.note || '';
 }
-$('note').oninput = e => { rec(me).note = e.target.value.slice(0, 140); queueSave(); };
-
-function render() { if (me) renderBoard(); else renderSelect(); }
-function show() { $('select').classList.toggle('hide', !!me); $('board').classList.toggle('hide', !me); render(); }
+function render() { renderShared();  if (me) renderBoard(); else renderSelect(); }
+function show() { $('homeBest').classList.toggle('hide', !!me); $('ensemble').classList.toggle('hide', !!me); $('select').classList.toggle('hide', !!me); $('board').classList.toggle('hide', !me); render(); }
 show(); load();
 setInterval(() => { if (!document.hidden) load(); }, 20000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
