@@ -144,6 +144,17 @@ h3.sec::after { content: ""; flex: 1; height: 2px; background: linear-gradient(9
 .realone { margin-top: 10px; border-color: var(--gold) !important; } .shame.realone b { color: var(--gold); }
 @media (prefers-reduced-motion: no-preference) { .g.real .av, .sc th.real img { animation: realp 2.4s ease-in-out infinite; } @keyframes realp { 50% { box-shadow: 0 0 16px rgba(255,225,77,.95); } } }
 
+/* top three weekends, boxed in the scorecard and tagged on the tee sheet */
+.sc tr.rk td { --rk: var(--gold); background: color-mix(in srgb, var(--rk) 9%, var(--navy)); box-shadow: inset 0 3px 0 var(--rk), inset 0 -3px 0 var(--rk); }
+.sc tr.rk td:first-child { box-shadow: inset 0 3px 0 var(--rk), inset 0 -3px 0 var(--rk), inset 3px 0 0 var(--rk); }
+.sc tr.rk td:last-child { box-shadow: inset 0 3px 0 var(--rk), inset 0 -3px 0 var(--rk), inset -3px 0 0 var(--rk); color: var(--rk); }
+.sc tr.rk2 td { --rk: #cfd8ff; } .sc tr.rk3 td { --rk: #ff9d4d; }
+.sc tr.rk1 td { background: color-mix(in srgb, var(--gold) 16%, var(--navy)); }
+.rkb { display: inline-block; background: var(--rk, var(--gold)); color: var(--ink); font-size: 11px; font-style: italic; letter-spacing: .06em; padding: 0 6px 1px; margin-right: 5px; transform: skewX(-10deg); white-space: nowrap; }
+.rkb.r2 { --rk: #cfd8ff; } .rkb.r3 { --rk: #ff9d4d; }
+.wk .hd .rkb { font-size: 13px; align-self: center; margin: 0; }
+.wk.top1 { border-color: var(--gold); box-shadow: 4px 4px 0 var(--gold), 0 0 22px rgba(255,225,77,.3); }
+
 /* scorecard */
 .cardwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 table.sc { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 15px; }
@@ -174,6 +185,7 @@ footer { margin-top: 30px; text-align: center; font-size: 13px; letter-spacing: 
   .hero .lock { grid-column: 1 / -1; }
   .roster { gap: 4px; padding: 8px; }
   .best { grid-template-columns: 1fr; }
+  .sc td.wkn .rkb { display: block; width: fit-content; font-size: 10px; margin: 0 0 2px 2px; }
   .sc td.wkn small { font-size: 10px; white-space: normal; }
   table.sc { min-width: 0; table-layout: fixed; font-size: 12px; } .sc th, .sc td { padding: 4px 1px; } .sc th { font-size: 0; } .sc th.wkn, .sc th:last-child { font-size: 10px; } .sc th.wkn, .sc td.wkn { width: 74px; white-space: normal; line-height: 1.05; } .sc th img { width: 100%; max-width: 26px; height: auto; aspect-ratio: 1; margin: 0 auto; } .sc td .p { gap: 1px; } .sc td .p i { width: 4px; height: 12px; } .sc td.tot { font-size: 15px; }
   .top { gap: 6px; } .top img.logo { width: min(60vw, 230px); }
@@ -371,8 +383,12 @@ function tally(key) {
   return { full, part, out, none: GOLFERS.length - full - part - out, dayCount, score: dayCount.reduce((a, b) => a + b, 0) };
 }
 
+const RK = ['★ 1st', '2nd', '3rd'];
+function top3() { return WEEKS.map(w => ({ w, t: tally(w.key) })).filter(x => x.t.score > 0).sort((a, b) => b.t.full - a.t.full || b.t.score - a.t.score || a.t.out - b.t.out).slice(0, 3); }
+function rankOf() { const m = {}; top3().forEach((x, i) => { m[x.w.key] = i; }); return m; }
+const rkb = i => i == null ? '' : `<span class="rkb r${i + 1}">${RK[i]}</span>`;
 function renderBest(best) {
-  const ranked = WEEKS.map(w => ({ w, t: tally(w.key) })).filter(x => x.t.score > 0).sort((a, b) => b.t.full - a.t.full || b.t.score - a.t.score || a.t.out - b.t.out).slice(0, 3);
+  const ranked = top3();
   best.innerHTML = ''; best.className = ranked.length ? 'best' : '';
   if (!ranked.length) best.appendChild(el('div', 'frame empty', 'Nobody has teed off yet. Be the first.'));
   ranked.forEach((x, i) => {
@@ -390,11 +406,11 @@ function renderBoard() {
   renderBest($('best'));
 
   // weekends
-  const wk = $('weeks'); wk.innerHTML = '';
+  const wk = $('weeks'); wk.innerHTML = ''; const rkT = rankOf();
   WEEKS.forEach((w, n) => {
     const a = mine.days[w.key] || null, s = statusOf(a), t = tally(w.key);
-    const box = el('div', 'frame wk' + (s === 'none' ? '' : ' mine-' + s));
-    box.appendChild(el('div', 'hd', `<span class="hole">Hole ${n + 1}</span><span class="dt">${w.label}</span>${evTags(w.key)}<span class="tally"><b>${t.full}</b> in${t.part ? ` · ${t.part} partial` : ''}${t.out ? ` · ${t.out} out` : ''}</span>`));
+    const box = el('div', 'frame wk' + (s === 'none' ? '' : ' mine-' + s) + (rkT[w.key] === 0 ? ' top1' : ''));
+    box.appendChild(el('div', 'hd', `<span class="hole">Hole ${n + 1}</span><span class="dt">${w.label}</span>${rkb(rkT[w.key])}${evTags(w.key)}<span class="tally"><b>${t.full}</b> in${t.part ? ` · ${t.part} partial` : ''}${t.out ? ` · ${t.out} out` : ''}</span>`));
     const pick = el('div', 'pick');
     const bi = el('button', 'big in' + (s === 'in' ? ' on' : ''), '<span>⛳ All in</span>'), bo = el('button', 'big out' + (s === 'out' ? ' on' : ''), '<span>✖ Out</span>');
     bi.onclick = () => setWeek(w.key, s === 'in' ? null : [1, 1, 1, 1]);
@@ -424,8 +440,10 @@ function renderShared() {
   renderBest($('best2'));
   // scorecard
   let h = '<tr><th class="wkn">Weekend</th>' + GOLFERS.map(([id, name]) => `<th${real(id) ? ' class="real"' : ''}><img src="img/face_${id}.webp" alt="">${name.split(' ')[0] === 'Oil' ? 'Olay' : name}</th>`).join('') + '<th>All in</th></tr>';
+  const rkS = rankOf();
   WEEKS.forEach(w => {
-    h += `<tr><td class="wkn">${w.label}${evs(w.key).map(v => `<small title="${v.d}">${v.e} ${v.t}</small>`).join('')}</td>` + GOLFERS.map(([id]) => {
+    const r = rkS[w.key];
+    h += `<tr${r == null ? '' : ` class="rk rk${r + 1}"`}><td class="wkn">${rkb(r)}${w.label}${evs(w.key).map(v => `<small title="${v.d}">${v.e} ${v.t}</small>`).join('')}</td>` + GOLFERS.map(([id]) => {
       const a = state[id] && state[id].days ? state[id].days[w.key] : null;
       return `<td${real(id) ? ' class="real" title="Not confirmed. Obviously in."' : ''}><span class="p">${[0,1,2,3].map(i => `<i class="${a ? (a[i] ? 'y' : 'n') : ''}"></i>`).join('')}</span></td>`;
     }).join('') + `<td class="tot">${tally(w.key).full}</td></tr>`;
