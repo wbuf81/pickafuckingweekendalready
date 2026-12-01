@@ -68,7 +68,7 @@ h1 .sl { color: var(--pink); text-shadow: none; }
 .hero .body img { max-height: 100%; max-width: 100%; filter: drop-shadow(0 0 14px rgba(41,230,255,.55)) drop-shadow(0 0 3px var(--pink)); }
 .hero h2 { margin: 6px 0 0; font-size: clamp(34px, 6vw, 54px); line-height: 1; text-transform: uppercase; }
 .hero h2::after { content: " ///"; color: var(--pink); }
-.hero .tag { letter-spacing: .3em; font-size: 14px; opacity: .85; text-transform: uppercase; min-height: 18px; }
+.hero .tag { letter-spacing: .18em; font-size: 14px; opacity: .85; text-transform: uppercase; min-height: 18px; }
 .lock { position: relative; display: block; width: min(100%, 340px); margin: 10px auto 0; aspect-ratio: 700/233; background: url(img/btn.webp) center/100% 100% no-repeat; color: var(--ink); font-size: clamp(28px, 6vw, 40px); font-style: italic; text-transform: uppercase; }
 .lock:hover, .lock:active { background-image: url(img/btn_hover.webp); }
 .lock:disabled { filter: grayscale(1) brightness(.6); cursor: default; }
@@ -234,9 +234,9 @@ footer { margin-top: 30px; text-align: center; font-size: 13px; letter-spacing: 
 <script>
 const API = 'https://golf-trip-weekends.wes-bard.workers.dev';
 const GOLFERS = [
-  ['tomza', 'Tomza', 'Grip it and rip it'], ['zangief', 'Zangief', 'Lumberjack of the links'], ['gecko_jr', 'Gecko Jr.', 'The favorite son'],
-  ['oil_of_olay', 'Oil of Olay', 'Skips leg day, never arm day'], ['p_town', 'P-Town', 'The doctor is in'], ['frenzy', 'Frenzy', 'Chaos off the tee'],
-  ['connie', 'Connie', 'Seen every fairway twice'], ['brettsky', 'Brettsky', 'Reads greens and the fine print'], ['jimothy', 'Jimothy', 'Happy early birthday'],
+  ['tomza', 'Tomza', "Everyone's favorite"], ['zangief', 'Zangief', 'Hazy IPAs and chest hair'], ['gecko_jr', 'Gecko Jr.', 'Would rather be playing 36'],
+  ['oil_of_olay', 'Oil of Olay', 'Skips leg day, never arm day'], ['p_town', 'P-Town', "Did you know he's a doctor?"], ['frenzy', 'Frenzy', 'Boricua. Mets fan. Used to suffering'],
+  ['connie', 'Connie', "Runs on Arby's and Zyns"], ['brettsky', 'Brettsky', 'Reads greens and the fine print'], ['jimothy', 'Jimothy', "In, if Kelly's mom's Subaru holds up"],
 ];
 const NAME = Object.fromEntries(GOLFERS.map(g => [g[0], g[1]]));
 const DAY = ['Thu', 'Fri', 'Sat', 'Sun'], MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
