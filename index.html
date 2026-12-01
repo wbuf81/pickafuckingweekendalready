@@ -133,6 +133,17 @@ h3.sec::after { content: ""; flex: 1; height: 2px; background: linear-gradient(9
 .g .pips i.y { background: var(--in); opacity: 1; } .g .pips i.n { background: var(--out); opacity: 1; }
 .g .nm { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: clip; opacity: .85; margin-top: 2px; }
 
+/* the real ones: no answer yet, pencilled in anyway */
+.g.real .av { border: 3px dashed var(--gold); box-shadow: 0 0 10px rgba(255,225,77,.55); overflow: visible; }
+.g.real .av img { filter: none !important; border-radius: 50%; }
+.g.real .av::after { content: "👑"; position: absolute; top: -9px; right: -7px; font-size: 14px; line-height: 1; }
+.g.real .pips i, .sc td.real .p i { background: repeating-linear-gradient(135deg, var(--gold) 0 2px, transparent 2px 4px); opacity: .95; }
+.sc th.real { color: var(--gold); } .sc th.real img { outline: 2px dashed var(--gold); outline-offset: 1px; }
+.sc td.real { background: rgba(255,225,77,.07); }
+.card .stamp { position: absolute; left: 50%; top: 42%; transform: translate(-50%,-50%) rotate(-14deg); border: 2px solid var(--gold); color: var(--gold); background: rgba(13,7,48,.82); font-size: clamp(9px, 1.5vw, 15px); letter-spacing: .1em; text-transform: uppercase; padding: 2px 6px; white-space: nowrap; pointer-events: none; }
+.realone { margin-top: 10px; border-color: var(--gold) !important; } .shame.realone b { color: var(--gold); }
+@media (prefers-reduced-motion: no-preference) { .g.real .av, .sc th.real img { animation: realp 2.4s ease-in-out infinite; } @keyframes realp { 50% { box-shadow: 0 0 16px rgba(255,225,77,.95); } } }
+
 /* scorecard */
 .cardwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 table.sc { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 15px; }
@@ -146,6 +157,7 @@ table.sc { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 
 .sc td .p i.y { background: var(--in); opacity: 1; } .sc td .p i.n { background: var(--out); opacity: 1; }
 .sc td.tot { font-size: 18px; font-style: italic; color: var(--in); }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; margin-top: 10px; opacity: .9; text-transform: uppercase; }
+.legend span.pen::before { background: repeating-linear-gradient(135deg, var(--gold) 0 2px, transparent 2px 4px); }
 .legend span::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 6px; background: var(--c); }
 .shame { padding: 12px 14px; font-size: 18px; font-style: italic; }
 .shame b { color: var(--out); }
@@ -229,7 +241,7 @@ footer { margin-top: 30px; text-align: center; font-size: 13px; letter-spacing: 
       <div class="cardwrap"><table class="sc" id="sc"></table></div>
       <div class="evkey" id="evKey"></div>
       <div class="legend">
-        <span style="--c:var(--in)">Can play that day</span><span style="--c:var(--out)">Can't</span><span style="--c:var(--none)">Hasn't answered</span>
+        <span style="--c:var(--in)">Can play that day</span><span style="--c:var(--out)">Can't</span><span style="--c:var(--none)">Hasn't answered</span><span class="pen">Pencilled in: a real one</span>
       </div>
     </div>
 
@@ -310,10 +322,12 @@ function queueSave() {
 }
 
 /* ---------- character select ---------- */
+const REAL = { connie: 1 };
+const real = id => !!REAL[id] && !answered(id);
 function renderSelect() {
   const r = $('roster'); r.innerHTML = '';
   GOLFERS.forEach(([id, name]) => {
-    const b = el('button', 'card' + (picked === id ? ' sel' : ''), `<img src="img/card_${id}.webp" alt="${name}" width="420" height="542"><span class="dot${answered(id) ? ' done' : ''}" title="${answered(id) ? 'Has answered' : 'Has not answered'}"></span>`);
+    const b = el('button', 'card' + (picked === id ? ' sel' : ''), `<img src="img/card_${id}.webp" alt="${name}" width="420" height="542"><span class="dot${answered(id) ? ' done' : ''}" title="${answered(id) ? 'Has answered' : 'Has not answered'}"></span>${real(id) ? '<span class="stamp">👑 Probably in</span>' : ''}`);
     b.onclick = () => { picked = id; renderSelect(); };
     b.ondblclick = () => { picked = id; lockIn(); };
     r.appendChild(b);
@@ -341,8 +355,8 @@ function crew(key) {
   const c = el('div', 'crew');
   GOLFERS.forEach(([id, name]) => {
     const a = state[id] && state[id].days ? state[id].days[key] : null;
-    const g = el('div', 'g ' + statusOf(a), `<div class="av"><img src="img/face_${id}.webp" alt=""></div><div class="pips">${[0,1,2,3].map(i => `<i class="${a ? (a[i] ? 'y' : 'n') : ''}"></i>`).join('')}</div><div class="nm">${name.split(' ')[0] === 'Oil' ? 'Olay' : name}</div>`);
-    g.title = `${name}: ${{ in: 'all in', part: 'some days', out: 'out', none: 'no answer' }[statusOf(a)]}`;
+    const g = el('div', 'g ' + statusOf(a) + (real(id) ? ' real' : ''), `<div class="av"><img src="img/face_${id}.webp" alt=""></div><div class="pips">${[0,1,2,3].map(i => `<i class="${a ? (a[i] ? 'y' : 'n') : ''}"></i>`).join('')}</div><div class="nm">${name.split(' ')[0] === 'Oil' ? 'Olay' : name}</div>`);
+    g.title = real(id) ? `${name}: hasn't confirmed, but he's the fucking best. Pencil him in.` : `${name}: ${{ in: 'all in', part: 'some days', out: 'out', none: 'no answer' }[statusOf(a)]}`;
     c.appendChild(g);
   });
   return c;
@@ -409,19 +423,21 @@ $('note').oninput = e => { rec(me).note = e.target.value.slice(0, 140); queueSav
 function renderShared() {
   renderBest($('best2'));
   // scorecard
-  let h = '<tr><th class="wkn">Weekend</th>' + GOLFERS.map(([id, name]) => `<th><img src="img/face_${id}.webp" alt="">${name.split(' ')[0] === 'Oil' ? 'Olay' : name}</th>`).join('') + '<th>All in</th></tr>';
+  let h = '<tr><th class="wkn">Weekend</th>' + GOLFERS.map(([id, name]) => `<th${real(id) ? ' class="real"' : ''}><img src="img/face_${id}.webp" alt="">${name.split(' ')[0] === 'Oil' ? 'Olay' : name}</th>`).join('') + '<th>All in</th></tr>';
   WEEKS.forEach(w => {
     h += `<tr><td class="wkn">${w.label}${evs(w.key).map(v => `<small title="${v.d}">${v.e} ${v.t}</small>`).join('')}</td>` + GOLFERS.map(([id]) => {
       const a = state[id] && state[id].days ? state[id].days[w.key] : null;
-      return `<td><span class="p">${[0,1,2,3].map(i => `<i class="${a ? (a[i] ? 'y' : 'n') : ''}"></i>`).join('')}</span></td>`;
+      return `<td${real(id) ? ' class="real" title="Not confirmed. Obviously in."' : ''}><span class="p">${[0,1,2,3].map(i => `<i class="${a ? (a[i] ? 'y' : 'n') : ''}"></i>`).join('')}</span></td>`;
     }).join('') + `<td class="tot">${tally(w.key).full}</td></tr>`;
   });
   $('sc').innerHTML = h;
   $('evKey').innerHTML = Object.keys(EVENTS).map(k => evs(k).map(v => `<span>${v.e} ${v.d}</span>`).join('')).join('');
 
-  const slack = GOLFERS.filter(([id]) => !answered(id)).map(g => g[1]);
-  $('shame').innerHTML = slack.length ? `Still hasn't answered: <b>${slack.join(', ')}</b>. Somebody text them.` : 'Everyone has answered. Miracles happen. Now book it.';
+  const slack = GOLFERS.filter(([id]) => !answered(id) && !real(id)).map(g => g[1]);
+  const pen = GOLFERS.filter(([id]) => real(id)).map(g => g[1]);
+  $('shame').innerHTML = slack.length ? `Still hasn't answered: <b>${slack.join(', ')}</b>. Somebody text them.` : (pen.length ? 'Everyone else has answered.' : 'Everyone has answered. Miracles happen. Now book it.');
   const notes = $('notes'); notes.innerHTML = '';
+  pen.forEach(n => notes.appendChild(el('div', 'frame shame realone', `👑 <b>${n}</b> hasn't confirmed a damn thing. Doesn't matter. He's the fucking best, he's down for anything, and he has never once said no. Pencilled in for all 13.`)));
   GOLFERS.forEach(([id, name]) => { const n = state[id] && state[id].note; if (n) { const d = el('div', 'frame shame'); d.style.marginTop = '10px'; d.append(el('b', '', name + ': ')); d.querySelector('b').style.color = 'var(--gold)'; d.append(document.createTextNode(n)); notes.appendChild(d); } });
 }
 function render() { renderShared();  if (me) renderBoard(); else renderSelect(); }
