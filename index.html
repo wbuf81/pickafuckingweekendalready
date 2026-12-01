@@ -116,6 +116,11 @@ h3.sec::after { content: ""; flex: 1; height: 2px; background: linear-gradient(9
 .day.n { border-color: var(--out); background: rgba(255,77,109,.14); color: var(--out); text-decoration: line-through; }
 .clear { display: block; margin: 8px 0 0 auto; font-size: 14px; text-transform: uppercase; letter-spacing: .1em; color: var(--cyan); border-bottom: 1px solid var(--cyan); padding: 4px 0 1px; }
 .ghost:disabled { opacity: .35; cursor: default; }
+.ev { display: inline-block; background: var(--pink); color: #fff; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; padding: 1px 8px 2px; transform: skewX(-10deg); white-space: nowrap; align-self: center; }
+.bcard .ev { margin: 0 0 6px; }
+.day { position: relative; } .day .dev { position: absolute; top: -9px; right: -5px; font-size: 16px; text-decoration: none; display: inline-block; }
+.sc td.wkn small { display: block; font-size: 11px; font-style: normal; letter-spacing: .04em; color: var(--pink); filter: brightness(1.5); white-space: nowrap; }
+.evkey { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; margin-top: 10px; opacity: .92; }
 .hint { font-size: 14px; opacity: .7; margin: 6px 0 0; font-style: italic; }
 .crew { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(168,85,247,.45); }
 .g { width: 54px; text-align: center; }
@@ -157,6 +162,7 @@ footer { margin-top: 30px; text-align: center; font-size: 13px; letter-spacing: 
   .hero .lock { grid-column: 1 / -1; }
   .roster { gap: 4px; padding: 8px; }
   .best { grid-template-columns: 1fr; }
+  .sc td.wkn small { font-size: 10px; white-space: normal; }
   table.sc { min-width: 0; table-layout: fixed; font-size: 12px; } .sc th, .sc td { padding: 4px 1px; } .sc th { font-size: 0; } .sc th.wkn, .sc th:last-child { font-size: 10px; } .sc th.wkn, .sc td.wkn { width: 74px; white-space: normal; line-height: 1.05; } .sc th img { width: 100%; max-width: 26px; height: auto; aspect-ratio: 1; margin: 0 auto; } .sc td .p { gap: 1px; } .sc td .p i { width: 4px; height: 12px; } .sc td.tot { font-size: 15px; }
   .top { gap: 6px; } .top img.logo { width: min(60vw, 230px); }
   .me { flex-wrap: wrap; gap: 8px 10px; padding: 10px; } .me img { width: 50px; height: 50px; }
@@ -221,6 +227,7 @@ footer { margin-top: 30px; text-align: center; font-size: 13px; letter-spacing: 
     <h3 class="sec">Clubhouse scorecard</h3>
     <div class="frame" style="padding:10px">
       <div class="cardwrap"><table class="sc" id="sc"></table></div>
+      <div class="evkey" id="evKey"></div>
       <div class="legend">
         <span style="--c:var(--in)">Can play that day</span><span style="--c:var(--out)">Can't</span><span style="--c:var(--none)">Hasn't answered</span>
       </div>
@@ -256,6 +263,17 @@ for (let d = new Date(2027, 2, 1); d.getMonth() < 5; d.setDate(d.getDate() + 1))
   WEEKS.push({ key, days, label });
 }
 
+// Holidays and big dates inside each Thursday-to-Sunday window. day = which of the four days it lands on (0 Thu … 3 Sun), or -1 for the whole weekend.
+const EVENTS = {
+  '2027-03-25': [{ e: '🐣', t: 'Easter', d: 'Easter Sunday, Mar 28 (Good Friday Mar 26)', day: 3 }],
+  '2027-04-08': [{ e: '🟢', t: 'Masters', d: 'Masters week, Apr 8–11', day: -1 }],
+  '2027-04-22': [{ e: '🍷', t: 'Passover', d: 'Passover, Apr 21–29', day: -1 }],
+  '2027-04-29': [{ e: '🏇', t: 'Derby', d: 'Kentucky Derby, Sat May 1', day: 2 }],
+  '2027-05-06': [{ e: '💐', t: "Mother's Day", d: "Mother's Day, Sun May 9", day: 3 }],
+  '2027-05-27': [{ e: '🇺🇸', t: 'Memorial Day', d: 'Memorial Day weekend (Mon May 31)', day: -1 }],
+};
+const evs = key => EVENTS[key] || [];
+const evTags = key => evs(key).map(v => `<span class="ev" title="${v.d}">${v.e} ${v.t}</span>`).join('');
 const $ = id => document.getElementById(id);
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 let state = {};          // id -> { days: {weekKey: [0/1 x4]}, note }
@@ -322,7 +340,7 @@ function crew(key) {
   const c = el('div', 'crew');
   GOLFERS.forEach(([id, name]) => {
     const a = state[id] && state[id].days ? state[id].days[key] : null;
-    const g = el('div', 'g ' + statusOf(a), `<div class="av"><img src="img/face_${id}.webp" alt="" loading="lazy"></div><div class="pips">${[0,1,2,3].map(i => `<i class="${a ? (a[i] ? 'y' : 'n') : ''}"></i>`).join('')}</div><div class="nm">${name.split(' ')[0] === 'Oil' ? 'Olay' : name}</div>`);
+    const g = el('div', 'g ' + statusOf(a), `<div class="av"><img src="img/face_${id}.webp" alt=""></div><div class="pips">${[0,1,2,3].map(i => `<i class="${a ? (a[i] ? 'y' : 'n') : ''}"></i>`).join('')}</div><div class="nm">${name.split(' ')[0] === 'Oil' ? 'Olay' : name}</div>`);
     g.title = `${name}: ${{ in: 'all in', part: 'some days', out: 'out', none: 'no answer' }[statusOf(a)]}`;
     c.appendChild(g);
   });
@@ -343,7 +361,7 @@ function renderBest(best) {
   best.innerHTML = ''; best.className = ranked.length ? 'best' : '';
   if (!ranked.length) best.appendChild(el('div', 'frame empty', 'Nobody has teed off yet. Be the first.'));
   ranked.forEach((x, i) => {
-    const c = el('div', 'frame bcard' + (i === 0 ? ' first' : ''), `<div class="rk">${['★ Clubhouse leader', '2nd', '3rd'][i]}</div><div class="dt">${x.w.label}</div><div class="ct"><b style="color:var(--in)">${x.t.full}</b> of ${GOLFERS.length} all in${x.t.part ? ` · ${x.t.part} some days` : ''}${x.t.out ? ` · <span style="color:var(--out)">${x.t.out} out</span>` : ''}</div>`);
+    const c = el('div', 'frame bcard' + (i === 0 ? ' first' : ''), `<div class="rk">${['★ Clubhouse leader', '2nd', '3rd'][i]}</div><div class="dt">${x.w.label}</div>${evTags(x.w.key)}<div class="ct"><b style="color:var(--in)">${x.t.full}</b> of ${GOLFERS.length} all in${x.t.part ? ` · ${x.t.part} some days` : ''}${x.t.out ? ` · <span style="color:var(--out)">${x.t.out} out</span>` : ''}</div>`);
     best.appendChild(c);
   });
 }
@@ -361,7 +379,7 @@ function renderBoard() {
   WEEKS.forEach((w, n) => {
     const a = mine.days[w.key] || null, s = statusOf(a), t = tally(w.key);
     const box = el('div', 'frame wk' + (s === 'none' ? '' : ' mine-' + s));
-    box.appendChild(el('div', 'hd', `<span class="hole">Hole ${n + 1}</span><span class="dt">${w.label}</span><span class="tally"><b>${t.full}</b> in${t.part ? ` · ${t.part} partial` : ''}${t.out ? ` · ${t.out} out` : ''}</span>`));
+    box.appendChild(el('div', 'hd', `<span class="hole">Hole ${n + 1}</span><span class="dt">${w.label}</span>${evTags(w.key)}<span class="tally"><b>${t.full}</b> in${t.part ? ` · ${t.part} partial` : ''}${t.out ? ` · ${t.out} out` : ''}</span>`));
     const pick = el('div', 'pick');
     const bi = el('button', 'big in' + (s === 'in' ? ' on' : ''), '<span>⛳ All in</span>'), bo = el('button', 'big out' + (s === 'out' ? ' on' : ''), '<span>✖ Out</span>');
     bi.onclick = () => setWeek(w.key, s === 'in' ? null : [1, 1, 1, 1]);
@@ -369,7 +387,7 @@ function renderBoard() {
     pick.append(bi, bo); box.appendChild(pick);
     const days = el('div', 'days');
     w.days.forEach((d, i) => {
-      const b = el('button', 'day' + (a ? (a[i] ? ' y' : ' n') : ''), `<small>${DAY[i]}</small><b>${d.getDate()}</b>`);
+      const b = el('button', 'day' + (a ? (a[i] ? ' y' : ' n') : ''), `<small>${DAY[i]}</small><b>${d.getDate()}</b>${evs(w.key).filter(v => v.day === i).map(v => `<span class="dev">${v.e}</span>`).join('')}`);
       b.setAttribute('aria-label', `${DAY[i]} ${MON[d.getMonth()]} ${d.getDate()}`);
       b.onclick = () => { const next = a ? a.slice() : [1, 1, 1, 1]; next[i] = next[i] ? 0 : 1; setWeek(w.key, next); };
       days.appendChild(b);
@@ -390,14 +408,15 @@ $('note').oninput = e => { rec(me).note = e.target.value.slice(0, 140); queueSav
 function renderShared() {
   renderBest($('best2'));
   // scorecard
-  let h = '<tr><th class="wkn">Weekend</th>' + GOLFERS.map(([id, name]) => `<th><img src="img/face_${id}.webp" alt="" loading="lazy">${name.split(' ')[0] === 'Oil' ? 'Olay' : name}</th>`).join('') + '<th>All in</th></tr>';
+  let h = '<tr><th class="wkn">Weekend</th>' + GOLFERS.map(([id, name]) => `<th><img src="img/face_${id}.webp" alt="">${name.split(' ')[0] === 'Oil' ? 'Olay' : name}</th>`).join('') + '<th>All in</th></tr>';
   WEEKS.forEach(w => {
-    h += `<tr><td class="wkn">${w.label}</td>` + GOLFERS.map(([id]) => {
+    h += `<tr><td class="wkn">${w.label}${evs(w.key).map(v => `<small title="${v.d}">${v.e} ${v.t}</small>`).join('')}</td>` + GOLFERS.map(([id]) => {
       const a = state[id] && state[id].days ? state[id].days[w.key] : null;
       return `<td><span class="p">${[0,1,2,3].map(i => `<i class="${a ? (a[i] ? 'y' : 'n') : ''}"></i>`).join('')}</span></td>`;
     }).join('') + `<td class="tot">${tally(w.key).full}</td></tr>`;
   });
   $('sc').innerHTML = h;
+  $('evKey').innerHTML = Object.keys(EVENTS).map(k => evs(k).map(v => `<span>${v.e} ${v.d}</span>`).join('')).join('');
 
   const slack = GOLFERS.filter(([id]) => !answered(id)).map(g => g[1]);
   $('shame').innerHTML = slack.length ? `Still hasn't answered: <b>${slack.join(', ')}</b>. Somebody text them.` : 'Everyone has answered. Miracles happen. Now book it.';
