@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#120a3a">
+<title>Pick A F***ing Weekend Already</title>
+<style>
+@font-face { font-family: Barlow; src: url(BarlowCondensed-SemiBoldItalic.ttf); font-style: italic; font-display: swap; }
+@font-face { font-family: Barlow; src: url(BarlowCondensed-SemiBold.ttf); font-style: normal; font-display: swap; }
+:root {
+  --ink: #0d0730; --navy: #150c45; --panel: #1b1058; --line: #a855f7; --pink: #ff2fb3; --cyan: #29e6ff;
+  --cream: #fff3d6; --gold: #ffe14d; --in: #5cff8a; --part: #ffe14d; --out: #ff4d6d; --none: #6b5ca8;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body {
+  font-family: Barlow, "Arial Narrow", sans-serif; color: var(--cream); background: var(--ink);
+  min-height: 100vh; min-height: 100dvh; letter-spacing: .02em;
+}
+body::before { content: ""; position: fixed; inset: 0; z-index: -2; background: url(img/cs_bg.webp) center/cover no-repeat, var(--ink); }
+body::after { /* scanlines */
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .35;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0,0,0,.35) 3px 4px);
+}
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 16px 16px 80px; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+.hide { display: none !important; }
+i, em, h1, h2, h3, .it { font-style: italic; }
+
+/* header */
+.top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.top img.logo { flex: none; width: min(46vw, 250px); height: auto; filter: drop-shadow(0 0 12px rgba(255,47,179,.5)); }
+.top .ttl { flex: 1; min-width: 220px; }
+.kicker { font-size: 13px; letter-spacing: .28em; color: var(--cyan); text-transform: uppercase; }
+h1 { margin: 0; font-size: clamp(30px, 7.2vw, 58px); line-height: .92; text-transform: uppercase; text-shadow: 3px 3px 0 var(--pink), -2px -1px 0 rgba(41,230,255,.7); }
+h1 .sl { color: var(--pink); text-shadow: none; }
+.sub { margin: 8px 0 0; font-size: 17px; opacity: .85; font-style: italic; }
+
+/* glitch frame */
+.frame { position: relative; background: linear-gradient(160deg, rgba(27,16,88,.94), rgba(13,7,48,.94)); border: 2px solid var(--line); box-shadow: 4px 4px 0 var(--pink), -3px -3px 0 rgba(41,230,255,.55), 0 0 26px rgba(168,85,247,.35); }
+.plate { display: inline-block; background: var(--gold); color: var(--ink); padding: 2px 16px 3px; transform: skewX(-12deg); font-size: 18px; text-transform: uppercase; font-style: italic; }
+.plate > span { display: inline-block; transform: skewX(12deg); }
+
+/* ---------- character select ---------- */
+#select .stage { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; margin-top: 20px; align-items: start; }
+.roster { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px; }
+.card { position: relative; display: block; width: 100%; transition: transform .12s; }
+.card img { display: block; width: 100%; height: auto; }
+.card:hover { transform: translateY(-3px); }
+.card.sel { transform: scale(1.04); z-index: 2; }
+.card.sel::after { content: ""; position: absolute; inset: 2%; border: 3px solid var(--cream); box-shadow: 0 0 0 2px var(--gold), 0 0 22px var(--gold), inset 0 0 18px rgba(255,225,77,.35); pointer-events: none; }
+.card .dot { position: absolute; top: 7%; right: 9%; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); background: var(--none); }
+.card .dot.done { background: var(--in); box-shadow: 0 0 8px var(--in); }
+.hero { text-align: center; padding: 14px 14px 18px; position: sticky; top: 12px; }
+.hero .body { height: min(46vh, 430px); display: flex; align-items: flex-end; justify-content: center; }
+.hero .body img { max-height: 100%; max-width: 100%; filter: drop-shadow(0 0 14px rgba(41,230,255,.55)) drop-shadow(0 0 3px var(--pink)); }
+.hero h2 { margin: 6px 0 0; font-size: clamp(34px, 6vw, 54px); line-height: 1; text-transform: uppercase; }
+.hero h2::after { content: " ///"; color: var(--pink); }
+.hero .tag { letter-spacing: .3em; font-size: 14px; opacity: .85; text-transform: uppercase; min-height: 18px; }
+.lock { position: relative; display: block; width: min(100%, 340px); margin: 10px auto 0; aspect-ratio: 700/233; background: url(img/btn.webp) center/100% 100% no-repeat; color: var(--ink); font-size: clamp(28px, 6vw, 40px); font-style: italic; text-transform: uppercase; }
+.lock:hover, .lock:active { background-image: url(img/btn_hover.webp); }
+.lock:disabled { filter: grayscale(1) brightness(.6); cursor: default; }
+.ensemble { display: block; width: min(100%, 760px); margin: 26px auto 0; opacity: .95; }
+
+/* ---------- trip board ---------- */
+.me { display: flex; align-items: center; gap: 12px; padding: 10px 14px; margin-top: 16px; }
+.me img { width: 62px; height: 62px; object-fit: cover; object-position: top; border-radius: 50%; border: 3px solid var(--gold); background: var(--panel); }
+.me .who { flex: 1; min-width: 0; }
+.me .who b { display: block; font-size: 28px; line-height: 1; font-style: italic; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.me .who span { font-size: 15px; opacity: .8; }
+.ghost { border: 2px solid var(--line); padding: 8px 12px; text-transform: uppercase; font-size: 15px; background: rgba(13,7,48,.6); white-space: nowrap; }
+.ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+.save { font-size: 13px; letter-spacing: .15em; text-transform: uppercase; color: var(--cyan); min-width: 64px; text-align: right; }
+.save.err { color: var(--out); }
+
+h3.sec { margin: 26px 0 10px; font-size: 26px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+h3.sec::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, var(--pink), transparent); }
+
+.best { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.bcard { padding: 12px 14px; }
+.bcard .rk { font-size: 14px; letter-spacing: .25em; color: var(--cyan); }
+.bcard .dt { font-size: 28px; line-height: 1; font-style: italic; text-transform: uppercase; margin: 2px 0 6px; }
+.bcard .ct { font-size: 16px; opacity: .9; }
+.bcard.first { border-color: var(--gold); box-shadow: 4px 4px 0 var(--gold), -3px -3px 0 rgba(255,47,179,.6), 0 0 26px rgba(255,225,77,.35); }
+.empty { padding: 14px; font-size: 18px; font-style: italic; opacity: .85; }
+
+.wk { margin-bottom: 14px; padding: 12px 14px 14px; }
+.wk.mine-in { border-color: var(--in); } .wk.mine-out { border-color: var(--out); opacity: .82; } .wk.mine-part { border-color: var(--part); }
+.wk .hd { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.wk .hole { font-size: 14px; letter-spacing: .25em; color: var(--cyan); text-transform: uppercase; }
+.wk .dt { font-size: clamp(26px, 6.4vw, 34px); line-height: 1; font-style: italic; text-transform: uppercase; }
+.wk .tally { margin-left: auto; font-size: 16px; opacity: .9; }
+.wk .tally b { color: var(--in); font-size: 20px; }
+.pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 8px; }
+.big { padding: 11px 6px; font-size: 21px; font-style: italic; text-transform: uppercase; border: 2px solid; transform: skewX(-8deg); background: rgba(13,7,48,.7); min-height: 48px; }
+.big > span { display: inline-block; transform: skewX(8deg); }
+.big.in { border-color: var(--in); color: var(--in); } .big.in.on { background: var(--in); color: var(--ink); box-shadow: 0 0 16px rgba(92,255,138,.6); }
+.big.out { border-color: var(--out); color: var(--out); } .big.out.on { background: var(--out); color: var(--ink); box-shadow: 0 0 16px rgba(255,77,109,.6); }
+.days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.day { border: 2px solid var(--none); padding: 6px 2px 7px; text-align: center; background: rgba(13,7,48,.7); min-height: 52px; line-height: 1.05; }
+.day small { display: block; font-size: 13px; letter-spacing: .18em; opacity: .85; }
+.day b { font-size: 21px; font-style: italic; }
+.day.y { border-color: var(--in); background: rgba(92,255,138,.2); color: var(--in); }
+.day.n { border-color: var(--out); background: rgba(255,77,109,.14); color: var(--out); text-decoration: line-through; }
+.hint { font-size: 14px; opacity: .7; margin: 6px 0 0; font-style: italic; }
+.crew { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(168,85,247,.45); }
+.g { width: 54px; text-align: center; }
+.g .av { position: relative; width: 46px; height: 46px; margin: 0 auto; border-radius: 50%; border: 3px solid var(--none); overflow: hidden; background: var(--panel); }
+.g .av img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.g.in .av { border-color: var(--in); box-shadow: 0 0 10px rgba(92,255,138,.6); }
+.g.part .av { border-color: var(--part); } .g.out .av { border-color: var(--out); } .g.out .av img, .g.none .av img { filter: grayscale(1) brightness(.55); }
+.g .pips { display: flex; gap: 2px; justify-content: center; margin-top: 4px; }
+.g .pips i { width: 9px; height: 5px; background: var(--none); opacity: .5; }
+.g .pips i.y { background: var(--in); opacity: 1; } .g .pips i.n { background: var(--out); opacity: 1; }
+.g .nm { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: clip; opacity: .85; margin-top: 2px; }
+
+/* scorecard */
+.cardwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table.sc { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 15px; }
+.sc th, .sc td { border: 1px solid rgba(168,85,247,.4); padding: 5px 4px; text-align: center; }
+.sc th { text-transform: uppercase; font-size: 12px; letter-spacing: .08em; background: rgba(41,230,255,.1); font-weight: normal; }
+.sc th img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; object-position: top; display: block; margin: 0 auto 2px; }
+.sc td.wkn { text-align: left; white-space: nowrap; font-style: italic; text-transform: uppercase; position: sticky; left: 0; background: var(--navy); }
+.sc th.wkn { position: sticky; left: 0; background: var(--navy); }
+.sc td .p { display: inline-flex; gap: 2px; }
+.sc td .p i { width: 7px; height: 14px; background: var(--none); opacity: .35; }
+.sc td .p i.y { background: var(--in); opacity: 1; } .sc td .p i.n { background: var(--out); opacity: 1; }
+.sc td.tot { font-size: 18px; font-style: italic; color: var(--in); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; margin-top: 10px; opacity: .9; text-transform: uppercase; }
+.legend span::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 6px; background: var(--c); }
+.shame { padding: 12px 14px; font-size: 18px; font-style: italic; }
+.shame b { color: var(--out); }
+.note { width: 100%; margin-top: 8px; padding: 10px 12px; font: inherit; font-size: 17px; color: var(--cream); background: rgba(13,7,48,.8); border: 2px solid var(--line); border-radius: 0; }
+.note::placeholder { color: #9a8fd0; }
+footer { margin-top: 30px; text-align: center; font-size: 13px; letter-spacing: .2em; opacity: .6; text-transform: uppercase; }
+
+@media (min-width: 900px) { #weeks { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; } }
+@media (max-width: 760px) {
+  #select .stage { grid-template-columns: 1fr; gap: 14px; }
+  .hero { position: static; display: grid; grid-template-columns: 96px 1fr; gap: 4px 12px; align-items: center; text-align: left; padding: 10px 12px; }
+  .hero .body { height: 132px; grid-row: 1 / span 2; }
+  .hero h2 { align-self: end; } .hero .tag { align-self: start; }
+  .hero .lock { grid-column: 1 / -1; }
+  .roster { gap: 4px; padding: 8px; }
+  .best { grid-template-columns: 1fr; }
+  .top { gap: 6px; } .top img.logo { width: min(60vw, 230px); }
+  .me { flex-wrap: wrap; gap: 8px 10px; padding: 10px; } .me img { width: 50px; height: 50px; }
+  .me .who { flex: 1 1 55%; } .me .who b { font-size: 24px; }
+  .me .save { order: 3; flex: 1; text-align: left; min-width: 0; } .me .ghost { order: 2; }
+  .crew { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; } .g { width: auto; min-width: 0; } .g .av { width: 100%; height: auto; aspect-ratio: 1; border-width: 2px; } .g .nm { display: none; } .g .pips i { width: 22%; }
+  .lockbar { position: sticky; bottom: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  h1 { animation: jit 5s infinite steps(1); }
+  @keyframes jit { 0%, 96%, 100% { transform: none; } 97% { transform: translate(2px, -1px) skewX(-2deg); } 98% { transform: translate(-2px, 1px); } }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img class="logo" src="img/logo.webp" alt="Fore!nite">
+    <div class="ttl">
+      <div class="kicker">Annual golf trip · Spring 2027</div>
+      <h1>Pick a f<span class="sl">*</span>cking weekend already <span class="sl">///</span></h1>
+    </div>
+  </header>
+
+  <!-- character select -->
+  <section id="select">
+    <p class="sub">Choose your golfer. Then tell us which Thursday-to-Sunday weekends you can actually play.</p>
+    <div class="stage">
+      <div class="frame roster" id="roster"></div>
+      <div class="frame hero">
+        <div class="body"><img id="heroImg" alt=""></div>
+        <h2 id="heroName">Who are you?</h2>
+        <div class="tag" id="heroTag">Tap your face</div>
+        <button class="lock" id="lockBtn" disabled><span>Lock in ▶</span></button>
+      </div>
+    </div>
+    <img class="ensemble" src="img/characters.webp" alt="">
+  </section>
+
+  <!-- trip board -->
+  <section id="board" class="hide">
+    <div class="frame me">
+      <img id="meImg" alt="">
+      <div class="who"><b id="meName"></b><span id="meLine"></span></div>
+      <span class="save" id="saveTag"></span>
+      <button class="ghost" id="switchBtn">◀ Switch</button>
+    </div>
+
+    <h3 class="sec">Leaderboard</h3>
+    <div id="best"></div>
+
+    <h3 class="sec">Your tee sheet</h3>
+    <p class="hint" style="margin:-4px 0 10px">Tap ALL IN or OUT. Only free some of the days? Tap the days you can't make.</p>
+    <div id="weeks"></div>
+    <input class="note" id="note" maxlength="140" placeholder="Excuses, conditions, kid's recital… (optional, everyone sees it)">
+
+    <h3 class="sec">Clubhouse scorecard</h3>
+    <div class="frame" style="padding:10px">
+      <div class="cardwrap"><table class="sc" id="sc"></table></div>
+      <div class="legend">
+        <span style="--c:var(--in)">Can play that day</span><span style="--c:var(--out)">Can't</span><span style="--c:var(--none)">Hasn't answered</span>
+      </div>
+    </div>
+
+    <h3 class="sec">Still on the range</h3>
+    <div class="frame shame" id="shame"></div>
+    <div id="notes"></div>
+  </section>
+
+  <footer>Fore!nite · Bed Bug Edition · No mulligans on scheduling</footer>
+</div>
+
+<script>
+const API = 'https://golf-trip-weekends.wes-bard.workers.dev';
+const GOLFERS = [
+  ['tomza', 'Tomza', 'Grip it and rip it'], ['zangief', 'Zangief', 'Lumberjack of the links'], ['gecko_jr', 'Gecko Jr.', 'The favorite son'],
+  ['oil_of_olay', 'Oil of Olay', 'Skips leg day, never arm day'], ['p_town', 'P-Town', 'The doctor is in'], ['frenzy', 'Frenzy', 'Chaos off the tee'],
+  ['connie', 'Connie', 'Seen every fairway twice'], ['brettsky', 'Brettsky', 'Reads greens and the fine print'], ['jimothy', 'Jimothy', 'Happy early birthday'],
+];
+const NAME = Object.fromEntries(GOLFERS.map(g => [g[0], g[1]]));
+const DAY = ['Thu', 'Fri', 'Sat', 'Sun'], MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+// Every Thursday from March through May 2027; each weekend runs Thursday to Sunday.
+const WEEKS = [];
+for (let d = new Date(2027, 2, 1); d.getMonth() < 5; d.setDate(d.getDate() + 1)) {
+  if (d.getDay() !== 4) continue;
+  const days = [0, 1, 2, 3].map(i => new Date(d.getFullYear(), d.getMonth(), d.getDate() + i));
+  const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const a = days[0], b = days[3];
+  const label = a.getMonth() === b.getMonth() ? `${MON[a.getMonth()]} ${a.getDate()}–${b.getDate()}` : `${MON[a.getMonth()]} ${a.getDate()} – ${MON[b.getMonth()]} ${b.getDate()}`;
+  WEEKS.push({ key, days, label });
+}
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+let state = {};          // id -> { days: {weekKey: [0/1 x4]}, note }
+let me = null, picked = null, dirty = false, saveTimer = null;
+try { me = localStorage.getItem('golfer'); } catch {}
+if (!NAME[me]) me = null;
+
+const rec = id => state[id] || (state[id] = { days: {}, note: '' });
+const statusOf = arr => !arr ? 'none' : arr.every(x => x) ? 'in' : arr.some(x => x) ? 'part' : 'out';
+const answered = id => state[id] && Object.keys(state[id].days || {}).length;
+
+async function load() {
+  try {
+    const r = await fetch(API + '/state', { cache: 'no-store' });
+    const s = await r.json();
+    if (me && dirty) s[me] = state[me];        // never lose taps that are still being saved
+    else if (me && state[me] && s[me] && (state[me].at || 0) > (s[me].at || 0)) s[me] = state[me];
+    state = s;
+    render();
+  } catch { if (!$('board').classList.contains('hide')) setSave('Offline', true); }
+}
+function setSave(t, err) { const s = $('saveTag'); s.textContent = t; s.classList.toggle('err', !!err); }
+function queueSave() {
+  dirty = true; setSave('Saving…'); clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    const mine = rec(me);
+    try {
+      const r = await fetch(API + '/set', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: me, days: mine.days, note: mine.note }) });
+      const j = await r.json(); if (!j.ok) throw 0;
+      mine.at = j.at; dirty = false; setSave('Saved ✓');
+    } catch { setSave('Not saved, retrying', true); saveTimer = setTimeout(queueSave, 4000); }
+  }, 450);
+}
+
+/* ---------- character select ---------- */
+function renderSelect() {
+  const r = $('roster'); r.innerHTML = '';
+  GOLFERS.forEach(([id, name]) => {
+    const b = el('button', 'card' + (picked === id ? ' sel' : ''), `<img src="img/card_${id}.webp" alt="${name}" width="420" height="542"><span class="dot${answered(id) ? ' done' : ''}" title="${answered(id) ? 'Has answered' : 'Has not answered'}"></span>`);
+    b.onclick = () => { picked = id; renderSelect(); };
+    b.ondblclick = () => { picked = id; lockIn(); };
+    r.appendChild(b);
+  });
+  const g = GOLFERS.find(x => x[0] === picked);
+  $('heroImg').src = g ? `img/body_${g[0]}.webp` : 'img/face_gecko_jr.webp';
+  $('heroImg').style.opacity = g ? 1 : .25;
+  $('heroName').textContent = g ? g[1] : 'Who are you?';
+  $('heroTag').textContent = g ? g[2] : 'Tap your face';
+  $('lockBtn').disabled = !g;
+}
+function lockIn() {
+  if (!picked) return;
+  me = picked; try { localStorage.setItem('golfer', me); } catch {}
+  show(); window.scrollTo(0, 0);
+}
+$('lockBtn').onclick = lockIn;
+$('switchBtn').onclick = () => { picked = me; me = null; try { localStorage.removeItem('golfer'); } catch {} show(); window.scrollTo(0, 0); };
+
+/* ---------- board ---------- */
+function setWeek(key, arr) { const m = rec(me); if (arr) m.days[key] = arr; else delete m.days[key]; queueSave(); render(); }
+
+function crew(key) {
+  const c = el('div', 'crew');
+  GOLFERS.forEach(([id, name]) => {
+    const a = state[id] && state[id].days ? state[id].days[key] : null;
+    const g = el('div', 'g ' + statusOf(a), `<div class="av"><img src="img/face_${id}.webp" alt="" loading="lazy"></div><div class="pips">${[0,1,2,3].map(i => `<i class="${a ? (a[i] ? 'y' : 'n') : ''}"></i>`).join('')}</div><div class="nm">${name.split(' ')[0] === 'Oil' ? 'Olay' : name}</div>`);
+    g.title = `${name}: ${{ in: 'all in', part: 'some days', out: 'out', none: 'no answer' }[statusOf(a)]}`;
+    c.appendChild(g);
+  });
+  return c;
+}
+function tally(key) {
+  let full = 0, part = 0, out = 0, dayCount = [0, 0, 0, 0];
+  GOLFERS.forEach(([id]) => {
+    const a = state[id] && state[id].days ? state[id].days[key] : null, s = statusOf(a);
+    if (s === 'in') full++; else if (s === 'part') part++; else if (s === 'out') out++;
+    if (a) a.forEach((x, i) => { dayCount[i] += x; });
+  });
+  return { full, part, out, none: GOLFERS.length - full - part - out, dayCount, score: dayCount.reduce((a, b) => a + b, 0) };
+}
+
+function renderBoard() {
+  const g = GOLFERS.find(x => x[0] === me), mine = rec(me);
+  $('meImg').src = `img/face_${me}.webp`; $('meName').textContent = g[1];
+  const done = WEEKS.filter(w => mine.days[w.key]).length;
+  $('meLine').textContent = done === WEEKS.length ? 'Card signed. All 13 answered.' : `${done} of ${WEEKS.length} weekends answered`;
+
+  // leaderboard
+  const ranked = WEEKS.map(w => ({ w, t: tally(w.key) })).filter(x => x.t.score > 0).sort((a, b) => b.t.full - a.t.full || b.t.score - a.t.score || a.t.out - b.t.out).slice(0, 3);
+  const best = $('best'); best.innerHTML = ''; best.className = ranked.length ? 'best' : '';
+  if (!ranked.length) best.appendChild(el('div', 'frame empty', 'Nobody has teed off yet. Be the first.'));
+  ranked.forEach((x, i) => {
+    const c = el('div', 'frame bcard' + (i === 0 ? ' first' : ''), `<div class="rk">${['★ Clubhouse leader', '2nd', '3rd'][i]}</div><div class="dt">${x.w.label}</div><div class="ct"><b style="color:var(--in)">${x.t.full}</b> of ${GOLFERS.length} all in${x.t.part ? ` · ${x.t.part} some days` : ''}${x.t.out ? ` · <span style="color:var(--out)">${x.t.out} out</span>` : ''}</div>`);
+    best.appendChild(c);
+  });
+
+  // weekends
+  const wk = $('weeks'); wk.innerHTML = '';
+  WEEKS.forEach((w, n) => {
+    const a = mine.days[w.key] || null, s = statusOf(a), t = tally(w.key);
+    const box = el('div', 'frame wk' + (s === 'none' ? '' : ' mine-' + s));
+    box.appendChild(el('div', 'hd', `<span class="hole">Hole ${n + 1}</span><span class="dt">${w.label}</span><span class="tally"><b>${t.full}</b> in${t.part ? ` · ${t.part} partial` : ''}${t.out ? ` · ${t.out} out` : ''}</span>`));
+    const pick = el('div', 'pick');
+    const bi = el('button', 'big in' + (s === 'in' ? ' on' : ''), '<span>⛳ All in</span>'), bo = el('button', 'big out' + (s === 'out' ? ' on' : ''), '<span>✖ Out</span>');
+    bi.onclick = () => setWeek(w.key, s === 'in' ? null : [1, 1, 1, 1]);
+    bo.onclick = () => setWeek(w.key, s === 'out' ? null : [0, 0, 0, 0]);
+    pick.append(bi, bo); box.appendChild(pick);
+    const days = el('div', 'days');
+    w.days.forEach((d, i) => {
+      const b = el('button', 'day' + (a ? (a[i] ? ' y' : ' n') : ''), `<small>${DAY[i]}</small><b>${d.getDate()}</b>`);
+      b.setAttribute('aria-label', `${DAY[i]} ${MON[d.getMonth()]} ${d.getDate()}`);
+      b.onclick = () => { const next = a ? a.slice() : [1, 1, 1, 1]; next[i] = next[i] ? 0 : 1; setWeek(w.key, next); };
+      days.appendChild(b);
+    });
+    box.appendChild(days);
+    if (s === 'part') box.appendChild(el('p', 'hint', `Laying up: free ${a.map((x, i) => x ? DAY[i] : null).filter(Boolean).join(', ')}.`));
+    box.appendChild(crew(w.key));
+    wk.appendChild(box);
+  });
+
+  // scorecard
+  let h = '<tr><th class="wkn">Weekend</th>' + GOLFERS.map(([id, name]) => `<th><img src="img/face_${id}.webp" alt="" loading="lazy">${name.split(' ')[0] === 'Oil' ? 'Olay' : name}</th>`).join('') + '<th>All in</th></tr>';
+  WEEKS.forEach(w => {
+    h += `<tr><td class="wkn">${w.label}</td>` + GOLFERS.map(([id]) => {
+      const a = state[id] && state[id].days ? state[id].days[w.key] : null;
+      return `<td><span class="p">${[0,1,2,3].map(i => `<i class="${a ? (a[i] ? 'y' : 'n') : ''}"></i>`).join('')}</span></td>`;
+    }).join('') + `<td class="tot">${tally(w.key).full}</td></tr>`;
+  });
+  $('sc').innerHTML = h;
+
+  const slack = GOLFERS.filter(([id]) => !answered(id)).map(g => g[1]);
+  $('shame').innerHTML = slack.length ? `Still hasn't answered: <b>${slack.join(', ')}</b>. Somebody text them.` : 'Everyone has answered. Miracles happen. Now book it.';
+  const notes = $('notes'); notes.innerHTML = '';
+  GOLFERS.forEach(([id, name]) => { const n = state[id] && state[id].note; if (n) { const d = el('div', 'frame shame'); d.style.marginTop = '10px'; d.append(el('b', '', name + ': ')); d.querySelector('b').style.color = 'var(--gold)'; d.append(document.createTextNode(n)); notes.appendChild(d); } });
+  if (document.activeElement !== $('note')) $('note').value = mine.note || '';
+}
+$('note').oninput = e => { rec(me).note = e.target.value.slice(0, 140); queueSave(); };
+
+function render() { if (me) renderBoard(); else renderSelect(); }
+function show() { $('select').classList.toggle('hide', !!me); $('board').classList.toggle('hide', !me); render(); }
+show(); load();
+setInterval(() => { if (!document.hidden) load(); }, 20000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+</script>
+</body>
+</html>
