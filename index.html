@@ -265,11 +265,12 @@ for (let d = new Date(2027, 2, 1); d.getMonth() < 5; d.setDate(d.getDate() + 1))
 
 // Holidays and big dates inside each Thursday-to-Sunday window. day = which of the four days it lands on (0 Thu … 3 Sun), or -1 for the whole weekend.
 const EVENTS = {
-  '2027-03-25': [{ e: '🐣', t: 'Easter', d: 'Easter Sunday, Mar 28 (Good Friday Mar 26)', day: 3 }],
+  '2027-03-25': [{ e: '🐣', t: 'Easter', d: 'Easter Sunday, Mar 28 (Good Friday Mar 26)', day: 3 }, { e: '🎂', t: "Hamzah's B-day", d: "Hamzah's birthday, Fri Mar 26", day: 1 }],
   '2027-04-08': [{ e: '🟢', t: 'Masters', d: 'Masters week, Apr 8–11', day: -1 }],
   '2027-04-22': [{ e: '🍷', t: 'Passover', d: 'Passover, Apr 21–29', day: -1 }],
   '2027-04-29': [{ e: '🏇', t: 'Derby', d: 'Kentucky Derby, Sat May 1', day: 2 }],
   '2027-05-06': [{ e: '💐', t: "Mother's Day", d: "Mother's Day, Sun May 9", day: 3 }],
+  '2027-05-20': [{ e: '🎂', t: "Wes's B-day", d: "Wes's birthday, Sun May 23", day: 3 }],
   '2027-05-27': [{ e: '🇺🇸', t: 'Memorial Day', d: 'Memorial Day weekend (Mon May 31)', day: -1 }],
 };
 const evs = key => EVENTS[key] || [];
