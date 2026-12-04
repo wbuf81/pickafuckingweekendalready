@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#120a3a">
-<meta name="description" content="Annual golf trip, spring 2027. Choose your golfer and mark which weekends you can play.">
+<meta name="description" content="Annual golf trip: the weekend is locked, April 15 to 18, 2027. Next up, where we stay.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wesleybard.com/pickafuckingweekendalready/">
 <meta property="og:title" content="Pick A F*cking Weekend Already">
-<meta property="og:description" content="Annual golf trip, spring 2027. Choose your golfer and mark which weekends you can play.">
+<meta property="og:description" content="Annual golf trip: the weekend is locked, April 15 to 18, 2027. Next up, where we stay.">
 <meta property="og:image" content="https://wesleybard.com/pickafuckingweekendalready/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -176,6 +176,25 @@ table.sc { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 
 .note::placeholder { color: #9a8fd0; }
 footer { margin-top: 30px; text-align: center; font-size: 13px; letter-spacing: .2em; opacity: .6; text-transform: uppercase; }
 
+/* the weekend is locked */
+.won { margin-top: 18px; padding: 22px 18px 20px; text-align: center; border-color: var(--gold); box-shadow: 5px 5px 0 var(--gold), -4px -4px 0 rgba(255,47,179,.65), 0 0 40px rgba(255,225,77,.35); overflow: hidden; }
+.won::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, transparent 0 22px, rgba(255,225,77,.05) 22px 24px); pointer-events: none; }
+.won > * { position: relative; }
+.won .dates { margin: 10px 0 0; font-size: clamp(56px, 17vw, 150px); line-height: .86; font-style: italic; text-transform: uppercase; color: var(--gold); text-shadow: 4px 4px 0 var(--pink), -3px -2px 0 rgba(41,230,255,.75); white-space: nowrap; }
+.won .yr { font-size: clamp(18px, 4.4vw, 30px); letter-spacing: .3em; text-transform: uppercase; font-style: italic; margin-top: 8px; }
+.won .stamp2 { position: absolute; right: 3%; top: 10px; transform: rotate(9deg); border: 4px solid var(--in); color: var(--in); font-size: clamp(20px, 4.6vw, 38px); font-style: italic; text-transform: uppercase; padding: 0 14px 2px; background: rgba(13,7,48,.7); box-shadow: 0 0 18px rgba(92,255,138,.45); }
+.won .nine { display: flex; justify-content: center; gap: clamp(3px, 1vw, 10px); margin: 16px auto 0; max-width: 620px; }
+.won .nine img { flex: 1 1 0; min-width: 0; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 50%; border: 3px solid var(--in); background: var(--panel); box-shadow: 0 0 12px rgba(92,255,138,.55); }
+.won .tally9 { margin-top: 10px; font-size: clamp(18px, 4vw, 24px); font-style: italic; text-transform: uppercase; }
+.won .tally9 b { color: var(--in); }
+.next { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 18px; align-items: center; margin-top: 16px; padding: 14px 16px; }
+.next .n1 { font-size: 14px; letter-spacing: .25em; color: var(--cyan); text-transform: uppercase; }
+.next .n2 { font-size: clamp(26px, 6vw, 38px); line-height: 1; font-style: italic; text-transform: uppercase; margin-top: 2px; }
+.next .n3 { font-size: 17px; opacity: .88; margin-top: 4px; font-style: italic; }
+a.lock { display: grid; place-items: center; text-decoration: none; width: 300px; max-width: 100%; margin: 0; }
+@media (max-width: 760px) { .next { grid-template-columns: 1fr; } a.lock { margin: 4px auto 0; } .won .stamp2 { position: static; display: inline-block; transform: rotate(-3deg); margin-bottom: 4px; } }
+@media (prefers-reduced-motion: no-preference) { .won .stamp2 { animation: thunk .5s cubic-bezier(.2,1.6,.4,1) both .3s; } @keyframes thunk { from { opacity: 0; scale: 2.4; } } }
+
 @media (min-width: 900px) { #weeks { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; } }
 @media (max-width: 760px) {
   #select .stage { grid-template-columns: 1fr; gap: 14px; }
@@ -207,12 +226,30 @@ footer { margin-top: 30px; text-align: center; font-size: 13px; letter-spacing: 
     <img class="logo" src="img/logo.webp" alt="Fore!nite">
     <div class="ttl">
       <div class="kicker">Annual golf trip · Spring 2027</div>
-      <h1>Pick a f<span class="sl">*</span>cking weekend already <span class="sl">///</span></h1>
+      <h1>We picked a f<span class="sl">*</span>cking weekend <span class="sl">///</span></h1>
     </div>
   </header>
 
+  <!-- the weekend is locked -->
+  <section class="frame won" aria-label="The weekend is locked: Thursday April 15 to Sunday April 18, 2027">
+    <span class="stamp2">🔒 Locked in</span>
+    <div><span class="plate"><span>The only weekend all nine could play</span></span></div>
+    <div class="dates">Apr 15–18</div>
+    <div class="yr">Thursday to Sunday · 2027</div>
+    <div class="nine" id="nine"></div>
+    <div class="tally9"><b>9 of 9</b> all in. Voting is closed.</div>
+  </section>
+  <section class="frame next">
+    <div>
+      <div class="n1">Next hole</div>
+      <div class="n2">Now pick where we sleep</div>
+      <div class="n3">Six places on Amelia Island, priced per person. Rank your top three.</div>
+    </div>
+    <a class="lock" href="stay/"><span>Vote ▶</span></a>
+  </section>
+
   <!-- character select -->
-  <section id="select">
+  <section id="select" class="hide">
     <p class="sub">Choose your golfer. Then tell us which Thursday-to-Sunday weekends you can actually play.</p>
     <div class="stage">
       <div class="frame roster" id="roster"></div>
@@ -247,8 +284,8 @@ footer { margin-top: 30px; text-align: center; font-size: 13px; letter-spacing: 
   </section>
 
   <section id="shared">
-    <div id="homeBest" class="hide"><h3 class="sec">Leaderboard</h3><div id="best2"></div></div>
-    <h3 class="sec">Clubhouse scorecard</h3>
+    <div id="homeBest" class="hide"><h3 class="sec">Final leaderboard</h3><div id="best2"></div></div>
+    <h3 class="sec">Final scorecard</h3>
     <div class="frame" style="padding:10px">
       <div class="cardwrap"><table class="sc" id="sc"></table></div>
       <div class="evkey" id="evKey"></div>
@@ -276,6 +313,8 @@ const GOLFERS = [
 const NAME = Object.fromEntries(GOLFERS.map(g => [g[0], g[1]]));
 const DAY = ['Thu', 'Fri', 'Sat', 'Sun'], MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
+// The vote is closed: the page shows the result and the scorecard, and takes no answers. The Worker refuses them too.
+const LOCKED = true, WINNER = '2027-04-15';
 // Every Thursday from March through May 2027; each weekend runs Thursday to Sunday.
 const WEEKS = [];
 for (let d = new Date(2027, 2, 1); d.getMonth() < 5; d.setDate(d.getDate() + 1)) {
@@ -304,7 +343,7 @@ const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls)
 let state = {};          // id -> { days: {weekKey: [0/1 x4]}, note }
 let me = null, picked = null, dirty = false, saveTimer = null;
 try { me = localStorage.getItem('golfer'); } catch {}
-if (!NAME[me]) me = null;
+if (!NAME[me] || LOCKED) me = null;
 
 const rec = id => state[id] || (state[id] = { days: {}, note: '' });
 const statusOf = arr => !arr ? 'none' : arr.every(x => x) ? 'in' : arr.some(x => x) ? 'part' : 'out';
@@ -458,11 +497,15 @@ function renderShared() {
   pen.forEach(n => notes.appendChild(el('div', 'frame shame realone', `👑 <b>${n}</b> hasn't confirmed a damn thing. Doesn't matter. He's the fucking best, he's down for anything, and he has never once said no. Pencilled in for all 13.`)));
   GOLFERS.forEach(([id, name]) => { const n = state[id] && state[id].note; if (n) { const d = el('div', 'frame shame'); d.style.marginTop = '10px'; d.append(el('b', '', name + ': ')); d.querySelector('b').style.color = 'var(--gold)'; d.append(document.createTextNode(n)); notes.appendChild(d); } });
 }
-function render() { renderShared();  if (me) renderBoard(); else renderSelect(); }
+function render() { renderShared(); if (LOCKED) return; if (me) renderBoard(); else renderSelect(); }
+if (LOCKED) $('nine').innerHTML = GOLFERS.map(([id, name]) => `<img src="img/face_${id}.webp" alt="${name}" title="${name}: all in">`).join('');
 function show() { $('homeBest').classList.toggle('hide', !!me); $('ensemble').classList.toggle('hide', !!me); $('select').classList.toggle('hide', !!me); $('board').classList.toggle('hide', !me); render(); }
-show(); load();
-setInterval(() => { if (!document.hidden) load(); }, 20000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+if (LOCKED) { $('homeBest').classList.remove('hide'); render(); load(); }
+else {
+  show(); load();
+  setInterval(() => { if (!document.hidden) load(); }, 20000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+}
 </script>
 </body>
 </html>

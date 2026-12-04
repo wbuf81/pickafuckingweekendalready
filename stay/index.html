@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#120a3a">
+<meta name="description" content="The weekend is locked: April 15 to 18, 2027. Now rank the six places we could stay on Amelia Island.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wesleybard.com/pickafuckingweekendalready/stay/">
+<meta property="og:title" content="Pick A F*cking House Already">
+<meta property="og:description" content="The weekend is locked: April 15 to 18, 2027. Now rank the six places we could stay on Amelia Island.">
+<meta property="og:image" content="https://wesleybard.com/pickafuckingweekendalready/img/share_stay.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../img/face_gecko_jr.webp">
+<title>Pick A F***ing House Already</title>
+<style>
+@font-face { font-family: Barlow; src: url(../BarlowCondensed-SemiBoldItalic.ttf); font-style: italic; font-display: swap; }
+@font-face { font-family: Barlow; src: url(../BarlowCondensed-SemiBold.ttf); font-style: normal; font-display: swap; }
+:root {
+  --ink: #0d0730; --navy: #150c45; --panel: #1b1058; --line: #a855f7; --pink: #ff2fb3; --cyan: #29e6ff;
+  --cream: #fff3d6; --gold: #ffe14d; --in: #5cff8a; --out: #ff4d6d; --none: #6b5ca8; --silver: #cfd8ff; --bronze: #ff9d4d;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { font-family: Barlow, "Arial Narrow", sans-serif; color: var(--cream); background: var(--ink); min-height: 100vh; min-height: 100dvh; letter-spacing: .02em; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -2; background: url(../img/cs_bg.webp) center/cover no-repeat, var(--ink); }
+body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .35; background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0,0,0,.35) 3px 4px); }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+a { color: var(--cyan); }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 16px 16px 80px; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+.hide { display: none !important; }
+i, em, h1, h2, h3, .it { font-style: italic; }
+
+.top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.top img.logo { flex: none; width: min(46vw, 250px); height: auto; filter: drop-shadow(0 0 12px rgba(255,47,179,.5)); }
+.top .ttl { flex: 1; min-width: 220px; }
+.kicker { font-size: 13px; letter-spacing: .28em; color: var(--cyan); text-transform: uppercase; }
+h1 { margin: 0; font-size: clamp(30px, 7.2vw, 58px); line-height: .92; text-transform: uppercase; text-shadow: 3px 3px 0 var(--pink), -2px -1px 0 rgba(41,230,255,.7); }
+h1 .sl { color: var(--pink); text-shadow: none; }
+.sub { margin: 12px 0 0; font-size: 18px; opacity: .9; font-style: italic; max-width: 70ch; }
+
+.frame { position: relative; background: linear-gradient(160deg, rgba(27,16,88,.94), rgba(13,7,48,.94)); border: 2px solid var(--line); box-shadow: 4px 4px 0 var(--pink), -3px -3px 0 rgba(41,230,255,.55), 0 0 26px rgba(168,85,247,.35); }
+.plate { display: inline-block; background: var(--gold); color: var(--ink); padding: 2px 16px 3px; transform: skewX(-12deg); font-size: 18px; text-transform: uppercase; font-style: italic; }
+.plate > span { display: inline-block; transform: skewX(12deg); }
+h3.sec { margin: 28px 0 10px; font-size: 26px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+h3.sec::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, var(--pink), transparent); }
+.hint { font-size: 15px; opacity: .78; margin: 6px 0 0; font-style: italic; }
+.ghost { border: 2px solid var(--line); padding: 8px 12px; text-transform: uppercase; font-size: 15px; background: rgba(13,7,48,.6); white-space: nowrap; }
+.ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+.ghost.on { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+
+/* the locked weekend */
+.locked { margin-top: 18px; padding: 12px 16px; display: flex; align-items: center; gap: 12px 18px; flex-wrap: wrap; border-color: var(--gold); box-shadow: 4px 4px 0 var(--gold), -3px -3px 0 rgba(255,47,179,.6), 0 0 26px rgba(255,225,77,.3); }
+.locked .lk { font-size: 34px; line-height: 1; }
+.locked .when { font-size: clamp(26px, 6vw, 40px); line-height: 1; font-style: italic; text-transform: uppercase; color: var(--gold); }
+.locked .what { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; opacity: .9; }
+.locked a { margin-left: auto; font-size: 15px; text-transform: uppercase; letter-spacing: .08em; }
+
+/* who are you */
+.who { margin-top: 16px; padding: 12px 14px; }
+.faces { display: grid; grid-template-columns: repeat(9, 1fr); gap: 8px; margin-top: 10px; }
+.face { text-align: center; }
+.face img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 50%; border: 3px solid var(--none); background: var(--panel); }
+.face:hover img { border-color: var(--cyan); }
+.face span { display: block; font-size: 12px; text-transform: uppercase; margin-top: 3px; white-space: nowrap; overflow: hidden; }
+.face.voted img { border-color: var(--in); box-shadow: 0 0 10px rgba(92,255,138,.6); }
+.me { display: flex; align-items: center; gap: 12px; padding: 10px 14px; margin-top: 16px; position: sticky; top: 8px; z-index: 5; }
+.me img { width: 54px; height: 54px; object-fit: cover; object-position: top; border-radius: 50%; border: 3px solid var(--gold); background: var(--panel); flex: none; }
+.me .nm { flex: 1; min-width: 0; }
+.me .nm b { display: block; font-size: 24px; line-height: 1; font-style: italic; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.me .nm span { font-size: 15px; opacity: .85; }
+.save { font-size: 13px; letter-spacing: .15em; text-transform: uppercase; color: var(--cyan); }
+.save.err { color: var(--out); }
+
+/* head count */
+.heads { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 12px; font-size: 16px; text-transform: uppercase; }
+.heads .ghost { min-width: 44px; padding: 7px 0; text-align: center; }
+
+/* leaderboard */
+.lb { padding: 10px 14px; }
+.row { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid rgba(168,85,247,.35); }
+.row:last-child { border-bottom: 0; }
+.row .rk { font-size: 15px; font-style: italic; text-transform: uppercase; color: var(--cyan); }
+.row.r1 .rk { color: var(--gold); } .row.r2 .rk { color: var(--silver); } .row.r3 .rk { color: var(--bronze); }
+.row .nm { font-size: 21px; font-style: italic; text-transform: uppercase; line-height: 1.05; }
+.row .nm small { display: block; font-size: 14px; font-style: normal; text-transform: none; opacity: .8; letter-spacing: .02em; }
+.row .pts { font-size: 26px; font-style: italic; color: var(--in); text-align: right; line-height: 1; }
+.row .pts small { display: block; font-size: 12px; color: var(--cream); opacity: .7; letter-spacing: .12em; text-transform: uppercase; }
+.bar { grid-column: 2 / -1; height: 8px; background: rgba(107,92,168,.35); }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--in)); }
+.row.r1 .bar i { background: linear-gradient(90deg, var(--pink), var(--gold)); }
+.voters { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; min-height: 0; }
+.chip { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; text-transform: uppercase; }
+.chip img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid var(--cyan); }
+.chip.p3 img { border-color: var(--gold); } .chip.p2 img { border-color: var(--silver); } .chip.p1 img { border-color: var(--bronze); }
+.chip.no img { border-color: var(--out); filter: grayscale(1); } .chip.no { color: var(--out); }
+.empty { padding: 14px; font-size: 18px; font-style: italic; opacity: .85; }
+
+/* the places */
+.places { display: grid; grid-template-columns: 1fr; gap: 18px; }
+@media (min-width: 900px) { .places { grid-template-columns: 1fr 1fr; } }
+.pl { display: flex; flex-direction: column; }
+.pl .ph { position: relative; aspect-ratio: 3 / 2; background: var(--panel) center/cover no-repeat; border-bottom: 2px solid var(--line); }
+.pl .ph .plate { position: absolute; left: 10px; top: 10px; }
+.pl .ph .src { position: absolute; right: 8px; bottom: 8px; background: rgba(13,7,48,.85); padding: 2px 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+.pl .ph .mine { position: absolute; right: 10px; top: 10px; background: var(--gold); color: var(--ink); font-size: 20px; font-style: italic; padding: 2px 12px 3px; transform: skewX(-10deg); text-transform: uppercase; }
+.pl .ph .mine.no { background: var(--out); }
+.pl .bd { padding: 12px 14px 14px; display: flex; flex-direction: column; flex: 1; }
+.pl h2 { margin: 0; font-size: clamp(26px, 6vw, 32px); line-height: 1; text-transform: uppercase; }
+.pl .facts { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--cyan); margin-top: 5px; }
+.pl .where { font-size: 16px; opacity: .88; margin-top: 3px; }
+.money { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 4px; }
+.money div { border: 2px solid var(--none); padding: 7px 4px 8px; text-align: center; background: rgba(13,7,48,.7); }
+.money div.pp { border-color: var(--gold); }
+.money b { display: block; font-size: clamp(24px, 6vw, 30px); line-height: 1; font-style: italic; }
+.money .pp b { color: var(--gold); }
+.money small { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; opacity: .85; margin-top: 3px; }
+.fine { font-size: 14px; opacity: .78; font-style: italic; margin: 4px 0 0; }
+.pc { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; margin-top: 10px; }
+.pc h4 { margin: 0 0 3px; font-size: 14px; letter-spacing: .2em; text-transform: uppercase; font-style: normal; }
+.pc .pro h4 { color: var(--in); } .pc .con h4 { color: var(--out); }
+.pc ul { margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.22; }
+.pc li { padding-left: 16px; position: relative; margin-bottom: 5px; }
+.pc .pro li::before { content: "+"; position: absolute; left: 0; color: var(--in); }
+.pc .con li::before { content: "–"; position: absolute; left: 0; color: var(--out); }
+.act { display: grid; grid-template-columns: repeat(3, 1fr) 1.15fr; gap: 6px; margin-top: auto; padding-top: 12px; }
+.pick { padding: 10px 2px; font-size: 18px; font-style: italic; text-transform: uppercase; border: 2px solid var(--cyan); color: var(--cyan); transform: skewX(-8deg); background: rgba(13,7,48,.7); min-height: 46px; }
+.pick > span { display: inline-block; transform: skewX(8deg); }
+.pick.on { background: var(--gold); border-color: var(--gold); color: var(--ink); box-shadow: 0 0 16px rgba(255,225,77,.6); }
+.pick.no { border-color: var(--out); color: var(--out); }
+.pick.no.on { background: var(--out); color: var(--ink); box-shadow: 0 0 16px rgba(255,77,109,.6); }
+.pl .go { display: inline-block; margin-top: 10px; font-size: 15px; text-transform: uppercase; letter-spacing: .08em; }
+.pl.mine1 { border-color: var(--gold); box-shadow: 4px 4px 0 var(--gold), 0 0 22px rgba(255,225,77,.3); }
+.pl.mineno { border-color: var(--out); opacity: .8; }
+
+/* Hamzah's pick: taken */
+.gone { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 0; border-color: var(--none); box-shadow: 4px 4px 0 var(--none); }
+.gone .ph { position: relative; min-height: 150px; background: var(--panel) center/cover no-repeat; filter: grayscale(1) brightness(.6); }
+.gone .stamp { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%) rotate(-12deg); border: 3px solid var(--out); color: var(--out); background: rgba(13,7,48,.85); font-size: 24px; font-style: italic; text-transform: uppercase; padding: 2px 12px; white-space: nowrap; }
+.gone .gp { position: relative; }
+.gone .bd { padding: 12px 14px; }
+.gone h2 { margin: 0; font-size: 26px; line-height: 1; text-transform: uppercase; }
+.gone p { margin: 6px 0 0; font-size: 16px; line-height: 1.25; opacity: .92; }
+
+.note { width: 100%; margin-top: 12px; padding: 10px 12px; font: inherit; font-size: 17px; color: var(--cream); background: rgba(13,7,48,.8); border: 2px solid var(--line); border-radius: 0; }
+.note::placeholder { color: #9a8fd0; }
+.shame { padding: 12px 14px; font-size: 18px; font-style: italic; margin-top: 10px; }
+.shame b { color: var(--out); }
+.rules { padding: 12px 14px; font-size: 16px; line-height: 1.3; }
+.rules p { margin: 0 0 6px; } .rules p:last-child { margin: 0; }
+footer { margin-top: 30px; text-align: center; font-size: 13px; letter-spacing: .2em; opacity: .6; text-transform: uppercase; }
+
+@media (max-width: 760px) {
+  .top { gap: 6px; } .top img.logo { width: min(60vw, 230px); }
+  .faces { grid-template-columns: repeat(5, 1fr); }
+  .pc { grid-template-columns: 1fr; }
+  .act { grid-template-columns: repeat(3, 1fr); } .act .no { grid-column: 1 / -1; }
+  .gone { grid-template-columns: 1fr; } .gone .ph { min-height: 170px; }
+  .locked a { margin-left: 0; }
+  .me { flex-wrap: wrap; } .me .save { order: 4; flex: 1 1 100%; }
+  .row { grid-template-columns: 44px minmax(0, 1fr) auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  h1 { animation: jit 5s infinite steps(1); }
+  @keyframes jit { 0%, 96%, 100% { transform: none; } 97% { transform: translate(2px, -1px) skewX(-2deg); } 98% { transform: translate(-2px, 1px); } }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="../"><img class="logo" src="../img/logo.webp" alt="Fore!nite"></a>
+    <div class="ttl">
+      <div class="kicker">Annual golf trip · Round 2</div>
+      <h1>Pick a f<span class="sl">*</span>cking house already <span class="sl">///</span></h1>
+    </div>
+  </header>
+
+  <div class="frame locked">
+    <span class="lk" aria-hidden="true">🔒</span>
+    <div>
+      <div class="when">Thu Apr 15 – Sun Apr 18, 2027</div>
+      <div class="what">The weekend is locked · 9 of 9 all in · 3 nights</div>
+    </div>
+    <a href="../">See how the vote went ▶</a>
+  </div>
+
+  <p class="sub">Six places that were open for our three nights when we looked, cheapest first. Rank your top three. If one is a deal-breaker for you, say so with Hard no.</p>
+
+  <!-- who are you -->
+  <section id="pickme" class="frame who hide">
+    <span class="plate"><span>Who are you?</span></span>
+    <div class="faces" id="faces"></div>
+  </section>
+  <section id="mebar" class="frame me hide">
+    <img id="meImg" alt="">
+    <div class="nm"><b id="meName"></b><span id="meLine"></span></div>
+    <span class="save" id="saveTag"></span>
+    <button class="ghost" id="switchBtn">◀ Switch</button>
+  </section>
+
+  <h3 class="sec">Leaderboard</h3>
+  <div class="frame lb" id="lb"></div>
+  <p class="hint">1st choice is 3 points, 2nd is 2, 3rd is 1. Most points wins, unless somebody's hard no says otherwise.</p>
+
+  <h3 class="sec">The six</h3>
+  <div class="heads" id="heads"><span>Split between</span></div>
+  <div class="places" id="places"></div>
+  <input class="note hide" id="note" maxlength="140" placeholder="Anything to add? Budget, snoring, who gets the king… (optional, everyone sees it)">
+
+  <h3 class="sec">Hamzah's pick</h3>
+  <div class="frame gone">
+    <div class="gp"><div class="ph" style="background-image:url(../img/stay_driftwood.webp);position:absolute;inset:0"></div><span class="stamp">Booked</span></div>
+    <div class="bd">
+      <h2>Driftwood Dunes</h2>
+      <p>Brand-new oceanfront house: 6 bedrooms, 5 baths, hot tub, game room, elevator. It would have been about <b id="gonePP"></b> each for the three nights.</p>
+      <p>The manager's own calendar shows it <b style="color:var(--out)">reserved Apr 15 through Apr 20</b>, so somebody beat us to it. If the Marriott page still lets you book those nights, tell the group before anyone pays.</p>
+      <p><a href="https://www.ameliaislandbeachrentals.com/listings/567639" target="_blank" rel="noopener">Manager's listing ▶</a></p>
+    </div>
+  </div>
+
+  <h3 class="sec">Still on the range</h3>
+  <div class="frame shame" id="shame"></div>
+  <div id="notes"></div>
+
+  <h3 class="sec">Fine print</h3>
+  <div class="frame rules">
+    <p>Prices were read on Dec 4, 2026 for Apr 15 to 18, 2027 with 9 guests. They move, and a place can be booked out from under us.</p>
+    <p>Airbnb shows its price before tax. The "with tax" figures add 12% (Florida and Nassau County sales tax plus the county's 5% lodging tax), so treat them as close, not exact. Duke's is the manager's own quote and already includes tax and fees.</p>
+    <p>Bed counts are the listings' own. Sofa beds and bunks count as beds.</p>
+  </div>
+
+  <footer>Fore!nite · Bed Bug Edition · No mulligans on lodging</footer>
+</div>
+
+<script>
+const API = (location.hostname === 'localhost' && new URLSearchParams(location.search).get('api')) || 'https://golf-trip-weekends.wes-bard.workers.dev';
+const GOLFERS = [
+  ['tomza', 'Tomza'], ['zangief', 'Zangief'], ['gecko_jr', 'Gecko Jr.'], ['oil_of_olay', 'Olay'], ['p_town', 'P-Town'],
+  ['frenzy', 'Frenzy'], ['connie', 'Connie'], ['brettsky', 'Brettsky'], ['jimothy', 'Jimothy'],
+];
+const NAME = Object.fromEntries(GOLFERS);
+const NIGHTS = 3, TAX = 0.12;
+const AIRBNB = id => `https://www.airbnb.com/rooms/${id}?check_in=2027-04-15&check_out=2027-04-18&adults=9`;
+
+// total: the price for all three nights as the listing showed it. taxIn: whether that already includes tax.
+const PLACES = [
+  { id: 'blueheron', name: '1716 Blue Heron', tag: 'The cheap seats', src: 'Airbnb', url: AIRBNB('1448061666132665672'), total: 1641, taxIn: false,
+    facts: '4 bedrooms · 7 beds · 3 baths', stars: '4.67 · 9 reviews', where: 'A house in a quiet neighborhood in the middle of Fernandina Beach. You drive to the beach.',
+    pros: ['The cheapest of the six by a long way', 'Reviews call the street quiet and close to shops, with the beach and downtown a short drive', 'Fiber internet, for whoever has to "hop on a quick call"'],
+    cons: ['Seven beds for nine of us, and some are bunks. Two people share or take a couch', 'Not walkable to the sand', 'The listing says 4 bedrooms up top and "3 bedrooms plus a loft" in its own description', 'Street parking'] },
+  { id: 'getaway', name: 'Spacious Amelia Island Getaway', tag: 'Cheap, and a bed each', src: 'Airbnb', url: AIRBNB('647837139235185665'), total: 2247, taxIn: false,
+    facts: '4 bedrooms · 9 beds · 2.5 baths', stars: '4.8 · 116 reviews · Superhost', where: 'A house four minutes\' drive from the beach and two miles from downtown Fernandina.',
+    pros: ['Nine beds. Nobody shares', 'The most-reviewed place here: 116 reviews at 4.8', 'Double oven, big dining table, beach chairs and towels included'],
+    cons: ['Two and a half bathrooms for nine grown men', 'It is on a septic system: toilet paper only, and a clog is our bill', 'A drive to the beach, not a walk'] },
+  { id: 'beachwalker', name: '1169 Beach Walker', tag: 'On the golf resort', src: 'Airbnb', url: AIRBNB('22011945'), total: 2308, taxIn: false,
+    facts: '4 bedrooms · 8 beds · 4 baths', stars: '4.76 · 42 reviews', where: 'A second-floor oceanfront condo on the Omni resort grounds, at the south end of the island.',
+    pros: ['Oceanfront, on a resort that has its own golf courses (ask whether renters can book tee times)', 'Four bathrooms', 'Complex pool, parking garage, and the beach a short walk away', 'Marked down for our dates: $2,708 to $2,308'],
+    cons: ['A condo, not a house: neighbors through the wall and condo rules', 'Beds are two kings, two queens and two bunks with trundles, so somebody shares or gets a trundle', 'About 15 minutes from downtown Fernandina', 'The manager wants its own rental agreement signed and a 50% deposit'] },
+  { id: 'threeunit', name: 'The 3-Unit Getaway', tag: 'Nine bathrooms', src: 'Airbnb', url: AIRBNB('1699563497065357625'), total: 2568, taxIn: false,
+    facts: '6 bedrooms · 9 beds · 6 full + 3 half baths', stars: '5.0 · 3 reviews', where: 'Three townhomes side by side, a block from the beach.',
+    pros: ['Six bedrooms, each with a queen, and a bathroom for nearly everyone', 'The snorers get their own building', 'Driveway for six cars, three kitchens, three patios', 'Marked down for our dates: $2,890 to $2,568'],
+    cons: ['Only three reviews', 'Three separate units, so there is no one room that holds all nine of us', 'Three of the nine beds are sofa sleepers', 'No pool, no hot tub'] },
+  { id: 'dukes', name: "Duke's Beach House", tag: 'On the sand', src: 'Manager direct', url: 'https://www.ameliaislandbeachrentals.com/listings/193909', total: 4065.90, taxIn: true,
+    facts: '4 bedrooms · 8 beds · 3.5 baths', stars: '4.92 · 98 reviews on Airbnb', where: 'Oceanfront in the middle of the island, with its own walkway over the dunes.',
+    pros: ['Right on the ocean: a huge deck with a grill, and three more decks', 'The best-reviewed place here', 'This price is the final one, tax and fees in, booked with the manager', 'Clear terms: full refund up to 60 days out, half up to 30'],
+    cons: ['It is the biggest of four units in one building. The yard and the grills out back are shared', 'Three parking spots', 'Beds are a king, two queens, three twin XL bunks and two sofa sleepers', 'Nearly double the cheap options'] },
+  { id: 'blueberry', name: 'Blueberry Dunes', tag: 'Pool and a pool house', src: 'Airbnb', url: AIRBNB('1203774286900866187'), total: 4422, taxIn: false,
+    facts: '5 bedrooms · 8 beds · 5 baths', stars: '4.8 · 10 reviews · Superhost', where: 'A renovated 1940s cottage across the street from the beach, two miles from downtown.',
+    pros: ['Private heated pool, a fire pit and two gas grills', 'A pool house with foosball and ping pong', 'Five bathrooms', 'Free cancellation until Mar 16'],
+    cons: ['The most expensive of the six', 'Across the road from the ocean, not on it', 'Eight beds for nine'] },
+];
+const GONE = { total: 5449.51 };
+const PID = PLACES.map(p => p.id);
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const usd = n => '$' + Math.round(n).toLocaleString('en-US');
+const allIn = p => p.taxIn ? p.total : p.total * (1 + TAX);
+
+let state = {};            // golfer -> { rank: [place ids, best first], no: [place ids], note, at }
+let me = null, heads = 9, dirty = false, saveTimer = null;
+try { me = localStorage.getItem('golfer'); } catch {}
+if (!NAME[me]) me = null;
+const rec = id => state[id] || (state[id] = { rank: [], no: [], note: '' });
+const voted = id => state[id] && ((state[id].rank || []).length || (state[id].no || []).length);
+
+async function load() {
+  try {
+    const r = await fetch(API + '/stay/state', { cache: 'no-store' });
+    if (!r.ok) throw 0;
+    const s = await r.json();
+    if (me && dirty) s[me] = state[me];        // never lose taps that are still being saved
+    else if (me && state[me] && s[me] && (state[me].at || 0) > (s[me].at || 0)) s[me] = state[me];
+    state = s; render();
+  } catch { if (me) setSave('Offline', true); }
+}
+function setSave(t, err) { const s = $('saveTag'); s.textContent = t; s.classList.toggle('err', !!err); }
+function queueSave() {
+  dirty = true; setSave('Saving…'); clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    const m = rec(me);
+    try {
+      const r = await fetch(API + '/stay/set', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: me, rank: m.rank, no: m.no, note: m.note }) });
+      const j = await r.json(); if (!j.ok) throw 0;
+      m.at = j.at; dirty = false; setSave('Saved ✓');
+    } catch { setSave('Not saved, retrying', true); saveTimer = setTimeout(queueSave, 4000); }
+  }, 450);
+}
+
+/* ---------- my ballot ---------- */
+// Tapping 1st, 2nd or 3rd puts this place in that slot. Whatever was there swaps with it, and a second tap clears it.
+function setRank(pid, slot) {
+  const m = rec(me), slots = [m.rank[0] || null, m.rank[1] || null, m.rank[2] || null], was = slots.indexOf(pid);
+  if (was === slot) slots[slot] = null;
+  else { if (was >= 0) slots[was] = slots[slot]; slots[slot] = pid; }
+  m.rank = slots.filter(Boolean);
+  m.no = (m.no || []).filter(x => x !== pid);
+  queueSave(); render();
+}
+function toggleNo(pid) {
+  const m = rec(me), has = (m.no || []).includes(pid);
+  m.no = has ? m.no.filter(x => x !== pid) : [...(m.no || []), pid];
+  if (!has) m.rank = m.rank.filter(x => x !== pid);
+  queueSave(); render();
+}
+
+/* ---------- scoring ---------- */
+const PTS = [3, 2, 1], ORD = ['1st', '2nd', '3rd'];
+function scores() {
+  return PLACES.map((p, i) => {
+    const s = { p, i, pts: 0, firsts: 0, by: [], no: [] };
+    GOLFERS.forEach(([g]) => {
+      const r = state[g]; if (!r) return;
+      const k = (r.rank || []).indexOf(p.id);
+      if (k >= 0 && k < 3) { s.pts += PTS[k]; if (k === 0) s.firsts++; s.by.push([g, k]); }
+      if ((r.no || []).includes(p.id)) s.no.push(g);
+    });
+    s.by.sort((a, b) => a[1] - b[1]);
+    return s;
+  }).sort((a, b) => b.pts - a.pts || b.firsts - a.firsts || a.no.length - b.no.length || a.i - b.i);
+}
+
+/* ---------- render ---------- */
+function renderWho() {
+  $('pickme').classList.toggle('hide', !!me); $('mebar').classList.toggle('hide', !me); $('note').classList.toggle('hide', !me);
+  if (!me) {
+    const f = $('faces'); f.innerHTML = '';
+    GOLFERS.forEach(([id, name]) => {
+      const b = el('button', 'face' + (voted(id) ? ' voted' : ''), `<img src="../img/face_${id}.webp" alt=""><span>${name}</span>`);
+      b.title = voted(id) ? name + ' has voted' : name + " hasn't voted";
+      b.onclick = () => { me = id; try { localStorage.setItem('golfer', me); } catch {} render(); };
+      f.appendChild(b);
+    });
+    return;
+  }
+  const m = rec(me);
+  $('meImg').src = `../img/face_${me}.webp`; $('meName').textContent = NAME[me];
+  $('meLine').textContent = m.rank.length === 3 ? 'Ballot in. Change it any time.' : m.rank.length ? `${m.rank.length} of 3 picked` : 'Tap 1st, 2nd and 3rd on the places you want';
+  if (document.activeElement !== $('note')) $('note').value = m.note || '';
+}
+function renderBoard() {
+  const sc = scores(), max = Math.max(1, ...sc.map(s => s.pts)), any = sc.some(s => s.pts || s.no.length), lb = $('lb');
+  lb.innerHTML = '';
+  if (!any) { lb.appendChild(el('div', 'empty', 'No ballots yet. Be the first.')); return; }
+  sc.forEach((s, n) => {
+    const chips = s.by.map(([g, k]) => `<span class="chip p${PTS[k]}" title="${NAME[g]}: ${ORD[k]} choice"><img src="../img/face_${g}.webp" alt="">${ORD[k]}</span>`).join('')
+      + s.no.map(g => `<span class="chip no" title="${NAME[g]}: hard no"><img src="../img/face_${g}.webp" alt="">No</span>`).join('');
+    lb.appendChild(el('div', 'row' + (s.pts && n < 3 ? ' r' + (n + 1) : ''),
+      `<span class="rk">${s.pts ? (n === 0 ? '★ 1st' : (n + 1) + ['', '', 'nd', 'rd', 'th', 'th', 'th'][n + 1]) : '–'}</span>
+       <span class="nm">${s.p.name}<small>${usd(allIn(s.p) / heads)} each${s.no.length ? ` · <span style="color:var(--out)">${s.no.length} hard no</span>` : ''}</small></span>
+       <span class="pts">${s.pts}<small>pts</small></span>
+       <span class="bar"><i style="width:${(s.pts / max) * 100}%"></i></span>
+       ${chips ? `<span class="voters">${chips}</span>` : ''}`));
+  });
+}
+function renderHeads() {
+  const h = $('heads'); h.innerHTML = '<span>Split between</span>';
+  [6, 7, 8, 9].forEach(n => { const b = el('button', 'ghost' + (n === heads ? ' on' : ''), String(n)); b.setAttribute('aria-pressed', n === heads); b.onclick = () => { heads = n; render(); }; h.appendChild(b); });
+  h.appendChild(el('span', '', 'of us'));
+  $('gonePP').textContent = usd(GONE.total / heads);
+}
+function renderPlaces() {
+  const box = $('places'), m = me ? rec(me) : null; box.innerHTML = '';
+  PLACES.forEach(p => {
+    const k = m ? m.rank.indexOf(p.id) : -1, no = m ? (m.no || []).includes(p.id) : false, t = allIn(p);
+    const c = el('article', 'frame pl' + (k === 0 ? ' mine1' : '') + (no ? ' mineno' : ''));
+    c.appendChild(el('div', 'ph', `<span class="plate"><span>${p.tag}</span></span>${k >= 0 ? `<span class="mine">Your ${ORD[k]}</span>` : no ? '<span class="mine no">Hard no</span>' : ''}<span class="src">${p.src} · ★ ${p.stars}</span>`));
+    c.firstChild.style.backgroundImage = `url(../img/stay_${p.id}.webp)`;
+    const bd = el('div', 'bd');
+    bd.appendChild(el('h2', '', p.name));
+    bd.appendChild(el('div', 'facts', p.facts));
+    bd.appendChild(el('div', 'where', p.where));
+    bd.appendChild(el('div', 'money', `<div class="pp"><b>${usd(t / heads / NIGHTS)}</b><small>each, a night</small></div><div class="pp"><b>${usd(t / heads)}</b><small>each, all 3 nights</small></div><div><b>${usd(t)}</b><small>the house, total</small></div>`));
+    bd.appendChild(el('p', 'fine', p.taxIn ? `Final price for 3 nights, tax and fees included. Split ${heads} ways.` : `Listed at ${usd(p.total)} before tax; shown here with about 12% tax added. Split ${heads} ways.`));
+    bd.appendChild(el('div', 'pc', `<div class="pro"><h4>Pros</h4><ul>${p.pros.map(x => `<li>${x}</li>`).join('')}</ul></div><div class="con"><h4>Cons</h4><ul>${p.cons.map(x => `<li>${x}</li>`).join('')}</ul></div>`));
+    const act = el('div', 'act');
+    if (me) {
+      ORD.forEach((o, i) => { const b = el('button', 'pick' + (k === i ? ' on' : ''), `<span>${o}</span>`); b.setAttribute('aria-pressed', k === i); b.setAttribute('aria-label', `${p.name}: my ${o} choice`); b.onclick = () => setRank(p.id, i); act.appendChild(b); });
+      const nb = el('button', 'pick no' + (no ? ' on' : ''), '<span>✖ Hard no</span>'); nb.setAttribute('aria-pressed', no); nb.setAttribute('aria-label', `${p.name}: hard no`); nb.onclick = () => toggleNo(p.id); act.appendChild(nb);
+      bd.appendChild(act);
+    }
+    bd.appendChild(el('a', 'go', `See it on ${p.src === 'Airbnb' ? 'Airbnb' : "the manager's site"} ▶`));
+    bd.lastChild.href = p.url; bd.lastChild.target = '_blank'; bd.lastChild.rel = 'noopener';
+    c.appendChild(bd); box.appendChild(c);
+  });
+}
+function renderShame() {
+  const slack = GOLFERS.filter(([id]) => !voted(id)).map(g => g[1]);
+  $('shame').innerHTML = slack.length === GOLFERS.length ? 'Nobody has voted yet.' : slack.length ? `Still hasn't voted: <b>${slack.join(', ')}</b>. Somebody text them.` : 'All nine ballots are in. Somebody book the winner before it goes.';
+  const notes = $('notes'); notes.innerHTML = '';
+  GOLFERS.forEach(([id, name]) => { const n = state[id] && state[id].note; if (n) { const d = el('div', 'frame shame'); const b = el('b', '', name + ': '); b.style.color = 'var(--gold)'; d.append(b, document.createTextNode(n)); notes.appendChild(d); } });
+}
+function render() { renderWho(); renderHeads(); renderBoard(); renderPlaces(); renderShame(); }
+
+$('switchBtn').onclick = () => { me = null; try { localStorage.removeItem('golfer'); } catch {} render(); window.scrollTo(0, 0); };
+$('note').oninput = e => { rec(me).note = e.target.value.slice(0, 140); queueSave(); };
+render(); load();
+setInterval(() => { if (!document.hidden) load(); }, 20000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+</script>
+</body>
+</html>
